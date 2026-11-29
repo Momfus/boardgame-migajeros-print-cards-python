@@ -1,0 +1,630 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Migajeros · cartas comunes</title>
+<style>
+@page { margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #232323; }
+.hoja { position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; }
+.hoja:last-child { page-break-after: auto; break-after: auto; }
+.mc { position: absolute; background: #000; }
+.mc.v { width: 0.15mm; margin-left: -0.075mm; }
+.mc.h { height: 0.15mm; margin-top: -0.075mm; }
+.rotulo { position: absolute; font-size: 7pt; color: #999; }
+.pie { display: flex; justify-content: space-between; font-size: 5.5pt; letter-spacing: .08em; color: #9a9a9a; }
+
+@page { size: 210mm 297mm; }
+.hoja { width: 210mm; height: 297mm; }
+.grilla { position: absolute; left: 10.5mm; top: 16.5mm; display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm); }
+.carta { width: 63mm; height: 88mm; border: 0.2mm solid #d6d6d6; padding: 3mm 3.2mm 2.4mm; display: flex; flex-direction: column; gap: 1.4mm; background: #fff; overflow: hidden; }
+.cab { display: flex; justify-content: space-between; align-items: center; gap: 1mm; border-bottom: 0.8mm solid var(--c); padding-bottom: 1mm; }
+.fam { font-size: 6.5pt; font-weight: 800; letter-spacing: .06em; color: var(--c); white-space: nowrap; }
+.tags { display: flex; gap: .8mm; flex-wrap: wrap; justify-content: flex-end; }
+.tag { font-size: 5.6pt; font-weight: 700; padding: .3mm 1.2mm; border-radius: 1mm; background: var(--t); color: #333; border: 0.15mm solid var(--c); }
+.tit { display: flex; align-items: center; gap: 1.6mm; min-height: 12mm; }
+.ico { font-size: 17pt; line-height: 1; }
+.tit h2 { margin: 0; font-size: 11.5pt; line-height: 1.08; font-weight: 800; }
+.sub { font-size: 7.4pt; font-weight: 700; color: var(--c); margin-top: .5mm; }
+.ins-fila { display: flex; gap: 1mm; flex-wrap: wrap; min-height: 3.6mm; }
+.ins { font-size: 5.8pt; font-weight: 800; padding: .4mm 1.3mm; border-radius: 3mm; border: 0.2mm solid var(--c); color: var(--c); }
+.ins.senal { background: #B82025; color: #fff; border-color: #B82025; }
+.ins.reaccion { background: var(--t); }
+.cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.2mm; background: #fff; border: 0.35mm solid var(--t); border-left: 1.2mm solid var(--t); border-radius: 1.6mm; padding: 2mm 2.2mm; overflow: hidden; }
+.regla { margin: 0; font-size: 8.6pt; line-height: 1.22; text-align: center; }
+.regla.modo { font-size: 6.8pt; text-align: left; line-height: 1.18; }
+.regla.suave { color: #666; font-size: 7.6pt; }
+.dilema { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; }
+.dilema div { background: var(--t); border-radius: 1mm; padding: 1mm; font-size: 6pt; line-height: 1.15; border: .15mm solid var(--c); }
+.dilema .dt { display: block; font-weight: 800; font-size: 5.8pt; color: var(--c); margin-bottom: .4mm; }
+.qfrase, .frase { quotes: none; }
+.frase { margin: 0; font-size: 6.6pt; font-style: italic; line-height: 1.2; color: #555; text-align: center; min-height: 7mm; display: flex; align-items: center; justify-content: center; }
+</style></head><body><section class="hoja" id="h1"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 1/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">MENSAJE</span></span></div>
+  <div class="tit"><span class="ico">☕</span><div><h2>Mensaje de buenos días</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">MENSAJE</span></span></div>
+  <div class="tit"><span class="ico">☕</span><div><h2>Mensaje de buenos días</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">AFECTO</span></span></div>
+  <div class="tit"><span class="ico">🥺</span><div><h2>Te extraño</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Sé que nos vimos hace dos horas, pero ya siento un vacío existencial.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">AFECTO</span></span></div>
+  <div class="tit"><span class="ico">🥺</span><div><h2>Te extraño</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Sé que nos vimos hace dos horas, pero ya siento un vacío existencial.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">AFECTO</span></span></div>
+  <div class="tit"><span class="ico">🐱</span><div><h2>Me acordé de vos</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Vi este meme de un gatito triste y pensé automáticamente en lo nuestro.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">AFECTO</span></span></div>
+  <div class="tit"><span class="ico">🐱</span><div><h2>Me acordé de vos</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Vi este meme de un gatito triste y pensé automáticamente en lo nuestro.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">ELOGIO</span></span></div>
+  <div class="tit"><span class="ico">🔥</span><div><h2>Cumplido genérico</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica).”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">ELOGIO</span></span></div>
+  <div class="tit"><span class="ico">🔥</span><div><h2>Cumplido genérico</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica).”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">ELOGIO</span></span></div>
+  <div class="tit"><span class="ico">🏆</span><div><h2>Sos diferente</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Nunca conecté así con nadie... desde el martes pasado.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h2"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 2/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">ELOGIO</span></span></div>
+  <div class="tit"><span class="ico">🏆</span><div><h2>Sos diferente</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Nunca conecté así con nadie... desde el martes pasado.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">REGALO</span></span></div>
+  <div class="tit"><span class="ico">🍫</span><div><h2>Regalo mínimo</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla">Al pagar un Capricho con ella, si te quedan menos de 3 cartas, robá 1.</p></div>
+  <p class="frase">“Te traje un alfajor, ahora casémonos.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">REGALO</span></span></div>
+  <div class="tit"><span class="ico">🍫</span><div><h2>Regalo mínimo</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla">Al pagar un Capricho con ella, si te quedan menos de 3 cartas, robá 1.</p></div>
+  <p class="frase">“Te traje un alfajor, ahora casémonos.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">PLAN</span></span></div>
+  <div class="tit"><span class="ico">📅</span><div><h2>Plan que nunca se concreta</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Hay que vernos sí o sí esta semana, después hablamos bien qué día.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">PLAN</span></span></div>
+  <div class="tit"><span class="ico">📅</span><div><h2>Plan que nunca se concreta</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Hay que vernos sí o sí esta semana, después hablamos bien qué día.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">CONVERSACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🎙️</span><div><h2>Nota de voz de 7 minutos</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Perdón por el podcast, ponelo en x2 que te cuento un detallito.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">CONVERSACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🎙️</span><div><h2>Nota de voz de 7 minutos</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Perdón por el podcast, ponelo en x2 que te cuento un detallito.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">PÚBLICO</span></span></div>
+  <div class="tit"><span class="ico">📸</span><div><h2>Foto juntos para historias</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Subí una foto de tu codo para que sepan que estoy con alguien.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">PÚBLICO</span></span></div>
+  <div class="tit"><span class="ico">💚</span><div><h2>Subir a &#x27;Mejores Amigos&#x27;</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla">En tu Inversión cuenta como 2 Atención para la renta.</p></div>
+  <p class="frase">“Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h3"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 3/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">PÚBLICO</span></span></div>
+  <div class="tit"><span class="ico">💚</span><div><h2>Subir a &#x27;Mejores Amigos&#x27;</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla">En tu Inversión cuenta como 2 Atención para la renta.</p></div>
+  <p class="frase">“Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">CUIDADO</span></span></div>
+  <div class="tit"><span class="ico">🏠</span><div><h2>Llegué bien</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Nadie me preguntó si llegué vivo/a, pero aviso por las dudas.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E06A55;--t:#FCECE8">
+  <div class="cab"><span class="fam">💬 ATENCIÓN</span><span class="tags"><span class="tag">CUIDADO</span></span></div>
+  <div class="tit"><span class="ico">🏠</span><div><h2>Llegué bien</h2></div></div>
+  <div class="ins-fila"><span class="ins capricho">PAGA CAPRICHOS</span></div>
+  <div class="cuerpo"><p class="regla suave">Material para cumplir Caprichos y negociar.</p></div>
+  <p class="frase">“Nadie me preguntó si llegué vivo/a, pero aviso por las dudas.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">👻</span><div><h2>Ghosting</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. Un rival pierde <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“La conversación venía re bien, así que procedo a desaparecer tres semanas.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">👻</span><div><h2>Ghosting</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. Un rival pierde <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“La conversación venía re bien, así que procedo a desaparecer tres semanas.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">👻</span><div><h2>Ghosting</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. Un rival pierde <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“La conversación venía re bien, así que procedo a desaparecer tres semanas.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">INTENSIDAD</span></span></div>
+  <div class="tit"><span class="ico">💘</span><div><h2>Love Bombing</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>2</b>&nbsp;🍞 y meté 1 carta de tu mano en tu Inversión.</p></div>
+  <p class="frase">“Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">INTENSIDAD</span></span></div>
+  <div class="tit"><span class="ico">💘</span><div><h2>Love Bombing</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>2</b>&nbsp;🍞 y meté 1 carta de tu mano en tu Inversión.</p></div>
+  <p class="frase">“Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🍳</span><div><h2>Dar Vuelta la Tortilla</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.</p></div>
+  <p class="frase">“Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h4"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 4/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🍳</span><div><h2>Dar Vuelta la Tortilla</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.</p></div>
+  <p class="frase">“Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🍳</span><div><h2>Dar Vuelta la Tortilla</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.</p></div>
+  <p class="frase">“Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DOSIS</span></span></div>
+  <div class="tit"><span class="ico">🥖</span><div><h2>Breadcrumbing</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. Hasta 2 rivales pierden <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“Le pongo un &#x27;me gusta&#x27; cada veinte días para que no se olvide de mí.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DOSIS</span></span></div>
+  <div class="tit"><span class="ico">🥖</span><div><h2>Breadcrumbing</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. Hasta 2 rivales pierden <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“Le pongo un &#x27;me gusta&#x27; cada veinte días para que no se olvide de mí.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">CONTROL</span></span></div>
+  <div class="tit"><span class="ico">🔭</span><div><h2>Escena de Celos</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Un rival elige: pierde <b>2</b>&nbsp;🍞 o cambiás 1 carta suya por 1 tuya.</p></div>
+  <p class="frase">“¿Quién es ese tal &#x27;Banco Provincia&#x27; que te manda tantos mails?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">CONTROL</span></span></div>
+  <div class="tit"><span class="ico">🔭</span><div><h2>Escena de Celos</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Un rival elige: pierde <b>2</b>&nbsp;🍞 o cambiás 1 carta suya por 1 tuya.</p></div>
+  <p class="frase">“¿Quién es ese tal &#x27;Banco Provincia&#x27; que te manda tantos mails?”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DRAMA</span></span></div>
+  <div class="tit"><span class="ico">📱</span><div><h2>Capturas al Grupo</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. De dos rivales, el más rico pierde <b>2</b>&nbsp;🍞; ellos cambian 2 cartas al azar.</p></div>
+  <p class="frase">“Chicos, miren lo que me acaba de poner, abro debate urgente.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">DRAMA</span></span></div>
+  <div class="tit"><span class="ico">📱</span><div><h2>Capturas al Grupo</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Ganá <b>1</b>&nbsp;🍞. De dos rivales, el más rico pierde <b>2</b>&nbsp;🍞; ellos cambian 2 cartas al azar.</p></div>
+  <p class="frase">“Chicos, miren lo que me acaba de poner, abro debate urgente.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">EX</span></span></div>
+  <div class="tit"><span class="ico">🪨</span><div><h2>Volví con mi ex</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Recuperá 1 Histeriqueo del Archivo y ganá <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“Borrón y cuenta nueva, esta vez seguro funciona.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h5"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 5/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#D9A800;--t:#FDF6DA">
+  <div class="cab"><span class="fam">⚡ HISTERIQUEO</span><span class="tags"><span class="tag">EX</span></span></div>
+  <div class="tit"><span class="ico">🪨</span><div><h2>Volví con mi ex</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Recuperá 1 Histeriqueo del Archivo y ganá <b>1</b>&nbsp;🍞.</p></div>
+  <p class="frase">“Borrón y cuenta nueva, esta vez seguro funciona.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Actitud Fantasma</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Un rival pierde <b>2</b>&nbsp;🍞 y mete 1 carta de su mano al azar en su Inversión.</p></div>
+  <p class="frase">“Desactivó la última conexión pero acaba de subir un TikTok.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Actitud Fantasma</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Un rival pierde <b>2</b>&nbsp;🍞 y mete 1 carta de su mano al azar en su Inversión.</p></div>
+  <p class="frase">“Desactivó la última conexión pero acaba de subir un TikTok.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">DISTANCIA</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Actitud Fantasma</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Un rival pierde <b>2</b>&nbsp;🍞 y mete 1 carta de su mano al azar en su Inversión.</p></div>
+  <p class="frase">“Desactivó la última conexión pero acaba de subir un TikTok.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Doble Discurso</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.</p></div>
+  <p class="frase">“Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Doble Discurso</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.</p></div>
+  <p class="frase">“Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">MANIPULACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Doble Discurso</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.</p></div>
+  <p class="frase">“Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">CONTROL</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Escena de Control</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">El líder pierde <b>2</b>&nbsp;🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.</p></div>
+  <p class="frase">“Mandame ubicación en tiempo real así sé que llegaste bien.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">CONTROL</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Escena de Control</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">El líder pierde <b>2</b>&nbsp;🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.</p></div>
+  <p class="frase">“Mandame ubicación en tiempo real así sé que llegaste bien.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h6"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 6/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#B82025;--t:#F9E1E2">
+  <div class="cab"><span class="fam">🚩 HISTERIQUEO</span><span class="tags"><span class="tag">CONTROL</span></span></div>
+  <div class="tit"><span class="ico">🚩</span><div><h2>Red Flag: Escena de Control</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span><span class="ins senal">🚩 SEÑAL</span></div>
+  <div class="cuerpo"><p class="regla">El líder pierde <b>2</b>&nbsp;🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.</p></div>
+  <p class="frase">“Mandame ubicación en tiempo real así sé que llegaste bien.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">🏃</span><div><h2>Estaba ocupado/a</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.</p></div>
+  <p class="frase">“Tuve una semana re complicada (estuve mirando el techo cuatro días).”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">🏃</span><div><h2>Estaba ocupado/a</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.</p></div>
+  <p class="frase">“Tuve una semana re complicada (estuve mirando el techo cuatro días).”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">🏃</span><div><h2>Estaba ocupado/a</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.</p></div>
+  <p class="frase">“Tuve una semana re complicada (estuve mirando el techo cuatro días).”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">📵</span><div><h2>No vi el mensaje</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Perdé hasta <b>2</b>&nbsp;🍞 menos.</p></div>
+  <p class="frase">“Uh, me anda re mal WhatsApp, recién me entran todos los mensajes.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">📵</span><div><h2>No vi el mensaje</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Perdé hasta <b>2</b>&nbsp;🍞 menos.</p></div>
+  <p class="frase">“Uh, me anda re mal WhatsApp, recién me entran todos los mensajes.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">JUSTIFICACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🙈</span><div><h2>No es lo que parece</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Si te sacan o mueven una carta de la mano, elegís vos cuál.</p></div>
+  <p class="frase">“Es una prima lejana de parte de mi tío, te juro que nada que ver.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">JUSTIFICACIÓN</span></span></div>
+  <div class="tit"><span class="ico">🙈</span><div><h2>No es lo que parece</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Si te sacan o mueven una carta de la mano, elegís vos cuál.</p></div>
+  <p class="frase">“Es una prima lejana de parte de mi tío, te juro que nada que ver.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">LÍMITE</span></span></div>
+  <div class="tit"><span class="ico">⏳</span><div><h2>Necesito tiempo</h2></div></div>
+  <div class="ins-fila"><span class="ins turno">TU TURNO · 1 acción</span></div>
+  <div class="cuerpo"><p class="regla">Dejala frente a vos. Cancela la próxima carta que te apunte.</p></div>
+  <p class="frase">“No sos vos, soy yo que necesito reencontrarme conmigo mismo/a.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h7"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 7/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">LÍMITE</span></span></div>
+  <div class="tit"><span class="ico">⏳</span><div><h2>Necesito tiempo</h2></div></div>
+  <div class="ins-fila"><span class="ins turno">TU TURNO · 1 acción</span></div>
+  <div class="cuerpo"><p class="regla">Dejala frente a vos. Cancela la próxima carta que te apunte.</p></div>
+  <p class="frase">“No sos vos, soy yo que necesito reencontrarme conmigo mismo/a.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">LÍMITE</span></span></div>
+  <div class="tit"><span class="ico">🪟</span><div><h2>No estoy listo/a</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Rechazá cartas que te pasen a tu Inversión y robá 1.</p></div>
+  <p class="frase">“Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">LÍMITE</span></span></div>
+  <div class="tit"><span class="ico">🪟</span><div><h2>No estoy listo/a</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Rechazá cartas que te pasen a tu Inversión y robá 1.</p></div>
+  <p class="frase">“Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">🥳</span><div><h2>Fingir Demencia</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cancelá una pérdida de 🍞 y robá 1. Vale como cualquier Excusa.</p></div>
+  <p class="frase">“¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#E88D2A;--t:#FDF0E1">
+  <div class="cab"><span class="fam">💭 EXCUSAS</span><span class="tags"><span class="tag">EVASIÓN</span></span></div>
+  <div class="tit"><span class="ico">🥳</span><div><h2>Fingir Demencia</h2></div></div>
+  <div class="ins-fila"><span class="ins reaccion">⚡ REACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cancelá una pérdida de 🍞 y robá 1. Vale como cualquier Excusa.</p></div>
+  <p class="frase">“¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">💡</span><div><h2>Darse Cuenta</h2><div class="sub">«¡Amigo, te está usando!»</div></div></div>
+  <div class="ins-fila"></div>
+  <div class="cuerpo"><p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p><p class="regla modo"><b>B · ¡Amigo!:</b> apuntá a otro. Elige (vos no cobrás):</p><div class="dilema"><div><span class="dt">NEGARSE</span>La carta de arriba del mazo va boca abajo a tu Inversión.</div><div><span class="dt">ACEPTAR</span>Perdé <b>3</b>&nbsp;🍞 y barajá 2 de tu Inversión.</div></div></div>
+  <p class="frase">“Salí de ahí, maravilla.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">💡</span><div><h2>Darse Cuenta</h2><div class="sub">«¡Amigo, te clavó el visto!»</div></div></div>
+  <div class="ins-fila"></div>
+  <div class="cuerpo"><p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p><p class="regla modo"><b>B · ¡Amigo!:</b> apuntá a otro. Elige (vos no cobrás):</p><div class="dilema"><div><span class="dt">NEGARSE</span>La de arriba del mazo va boca abajo a tu Inversión y descartás 1 al azar.</div><div><span class="dt">ACEPTAR</span>Perdé <b>2</b>&nbsp;🍞.</div></div></div>
+  <p class="frase">“Dos tildes azules desde el martes. No es mala señal, es LA señal.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">💡</span><div><h2>Darse Cuenta</h2><div class="sub">«¡Amigo, mirá las capturas!»</div></div></div>
+  <div class="ins-fila"></div>
+  <div class="cuerpo"><p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p><p class="regla modo"><b>B · ¡Amigo!:</b> apuntá a otro. Elige (vos no cobrás):</p><div class="dilema"><div><span class="dt">NEGARSE</span>Dale 1 carta de tu mano (elegís vos).</div><div><span class="dt">ACEPTAR</span>Perdé <b>2</b>&nbsp;🍞 y barajá 1 de tu Inversión.</div></div></div>
+  <p class="frase">“Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">💡</span><div><h2>Darse Cuenta</h2><div class="sub">«¡Amigo, el grupo opina!»</div></div></div>
+  <div class="ins-fila"></div>
+  <div class="cuerpo"><p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p><p class="regla modo"><b>B · ¡Amigo!:</b> apuntá a otro. Elige (vos no cobrás):</p><div class="dilema"><div><span class="dt">NEGARSE</span>Ganá <b>1</b>&nbsp;🍞 y las 3 de arriba del mazo van boca abajo a tu Inversión.</div><div><span class="dt">ACEPTAR</span>Perdé <b>4</b>&nbsp;🍞, barajá toda tu Inversión y robá 1.</div></div></div>
+  <p class="frase">“Votamos 7 a 0. Hasta tu mamá votó.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section><section class="hoja" id="h8"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · cartas comunes 63 × 88 mm · hoja 8/8 · DOCUMENTO DE DISEÑO DE JUEGO (GDD) · VERSIÓN 1.2 — REVISIÓN 1.3 · imprimir al 100%</div><div class="grilla">
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">🛋️</span><div><h2>Terapia</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 3 de tu Inversión y pagá <b>1</b>&nbsp;🍞, o un rival baraja 3 de la suya y pierde <b>1</b>&nbsp;🍞. Robá 1.</p></div>
+  <p class="frase">“Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/3</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">🛋️</span><div><h2>Terapia</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 3 de tu Inversión y pagá <b>1</b>&nbsp;🍞, o un rival baraja 3 de la suya y pierde <b>1</b>&nbsp;🍞. Robá 1.</p></div>
+  <p class="frase">“Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/3</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">🛋️</span><div><h2>Terapia</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 3 de tu Inversión y pagá <b>1</b>&nbsp;🍞, o un rival baraja 3 de la suya y pierde <b>1</b>&nbsp;🍞. Robá 1.</p></div>
+  <p class="frase">“Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>3/3</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">🍺</span><div><h2>Charla de Bar con Amigos</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cambiá 2 cartas de tu Inversión con otro, o barajá 2, pagá <b>1</b>&nbsp;🍞 y robá 1.</p></div>
+  <p class="frase">“Escuchame una cosa: no te dejó en visto sin querer, está con otro/a.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">SALIDA</span></span></div>
+  <div class="tit"><span class="ico">🍺</span><div><h2>Charla de Bar con Amigos</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Cambiá 2 cartas de tu Inversión con otro, o barajá 2, pagá <b>1</b>&nbsp;🍞 y robá 1.</p></div>
+  <p class="frase">“Escuchame una cosa: no te dejó en visto sin querer, está con otro/a.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">PROTECCIÓN</span></span></div>
+  <div class="tit"><span class="ico">🔒</span><div><h2>Contacto Cero</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 2 de tu Inversión y pagá <b>1</b>&nbsp;🍞. Nadie te apunta hasta tu turno.</p></div>
+  <p class="frase">“Silencié historias, archivé el chat y borré el número. Soy inimputable.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/2</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">PROTECCIÓN</span></span></div>
+  <div class="tit"><span class="ico">🔒</span><div><h2>Contacto Cero</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 2 de tu Inversión y pagá <b>1</b>&nbsp;🍞. Nadie te apunta hasta tu turno.</p></div>
+  <p class="frase">“Silencié historias, archivé el chat y borré el número. Soy inimputable.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>2/2</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">PROTECCIÓN</span></span></div>
+  <div class="tit"><span class="ico">🤗</span><div><h2>Amor propio</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Barajá 3 de tu Inversión, pagá <b>2</b>&nbsp;🍞 y robá 2.</p></div>
+  <p class="frase">“Hoy me invité a comer a mí mismo/a y la pasé bárbaro.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div>
+<div class="carta" style="--c:#2E6F5E;--t:#E2F0EC">
+  <div class="cab"><span class="fam">🚪 REALIDAD</span><span class="tags"><span class="tag">BÚSQUEDA</span></span></div>
+  <div class="tit"><span class="ico">🙄</span><div><h2>Mis amigos tenían razón</h2></div></div>
+  <div class="ins-fila"><span class="ins accion">1 ACCIÓN</span></div>
+  <div class="cuerpo"><p class="regla">Mirá 4 del mazo, quedate 1, el resto al fondo.</p></div>
+  <p class="frase">“Odio cuando el grupo de WhatsApp acierta el pronóstico completo.”</p>
+  <div class="pie"><span>MIGAJEROS</span><span>1/1</span></div>
+</div></div><div class="mc v" style="left:10.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:10.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:73.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:136.5mm;top:282.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:11.0mm;height:4mm"></div><div class="mc v" style="left:199.5mm;top:282.0mm;height:4mm"></div><div class="mc h" style="top:16.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:16.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:104.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:192.5mm;left:201.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:5.0mm;width:4mm"></div><div class="mc h" style="top:280.5mm;left:201.0mm;width:4mm"></div></section>
+<script>
+for (const sel of ['.carta', '.conquista']) {
+  document.querySelectorAll(sel).forEach(card => {
+    for (let paso = 0; paso < 25 && card.scrollHeight > card.clientHeight + 1; paso++) {
+      card.querySelectorAll('.regla, .dilema div, .frase, .tit h2, .cp, .mania').forEach(el => {
+        const fs = parseFloat(getComputedStyle(el).fontSize);
+        if (fs > 6.5) el.style.fontSize = (fs * 0.95) + 'px';
+      });
+    }
+    if (card.scrollHeight > card.clientHeight + 1) card.setAttribute('data-desborde', '1');
+  });
+}
+document.body.setAttribute('data-listo', '1');
+</script>
+</body></html>
