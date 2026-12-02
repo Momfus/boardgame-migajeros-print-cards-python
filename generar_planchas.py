@@ -1,14 +1,17 @@
 """Genera planchas A4 imprimibles de Migajeros a partir del reglamento en Markdown.
 
 Uso:
-  python3 generar_planchas.py                     # usa ../Migajeros_GDD_v1-2.md y genera los PDF en ./salida
+  python3 generar_planchas.py                     # usa ../reglas/Migajeros_GDD.md y genera los PDF en ./salida
   python3 generar_planchas.py --md OTRO.md        # otro reglamento con el mismo formato de tablas
   python3 generar_planchas.py --solo-html         # solo genera el HTML (se puede imprimir desde el navegador)
 
 Salida (en imprimibles/salida/):
   cartas_comunes_A4.pdf   · cartas de 63 × 88 mm, 9 por hoja (3 × 3), con marcas de corte
-  conquistas_A4.pdf       · cartas de 100 × 150 mm, 2 por hoja (A4 apaisada), con marcas de corte
-  referencia_y_migajas_A4.pdf · 6 tarjetas de referencia (63 × 88 mm) + fichas de Migajas (60 de 1 y 12 de 5)
+  conquistas_A4.pdf       · Conquistas tarot de 70 × 120 mm (revisión 1.7), 3 por hoja (A4 apaisada), con la meta
+                            impresa para 3 · 4 · 5 · 6 jugadores y marcas de corte; en las 2 primeras hojas, al costado,
+                            el Mapa de la mesa (63 × 88 mm)
+  referencia_y_migajas_A4.pdf · tarjeta de referencia de dos caras (63 × 88 mm): 6 caras A «Amor Fugaz» y 6 caras B
+                            «juego completo» (imprimir doble faz o pegar), + fichas de Migajas (60 de 1 y 12 de 5)
   *.html                  · las mismas planchas en HTML
 
 Sin dependencias de Python: el PDF lo imprime Google Chrome, Microsoft Edge o Brave en modo headless
@@ -23,13 +26,33 @@ import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-MD_POR_DEFECTO = AQUI.parent / "Migajeros_GDD_v1-2.md"
+MD_POR_DEFECTO = next((r for r in (AQUI.parent / "reglas" / "Migajeros_GDD.md", AQUI.parent / "Migajeros_GDD_v1-2.md") if r.exists()),
+                      AQUI.parent / "reglas" / "Migajeros_GDD.md")
+CONQUISTAS_JSON = AQUI.parent / "simulador-python" / "data" / "conquistas.json"
+
+
+def metas_por_escala():
+    """v1.7: meta del Rey impresa en cada Conquista (nombre → {"3":..,"4":..,"5":..,"6":..}), de los datos del simulador."""
+    try:
+        import json
+        datos = json.loads(CONQUISTAS_JSON.read_text(encoding="utf-8"))["conquistas"]
+        metas = {q["nombre"]: q.get("meta_por_escala", {}) for q in datos}
+        if not all(metas.values()):
+            avisos.append("Hay Conquistas sin meta_por_escala en simulador-python/data/conquistas.json")
+        return metas
+    except (OSError, KeyError, ValueError):
+        avisos.append("No pude leer las metas (simulador-python/data/conquistas.json)")
+        return {}
+
+
+def signo(n):
+    return "±0" if not n else (f"+{n}" if n > 0 else f"−{abs(n)}")
 
 FAMILIAS = {
     "ATENCION": {"nombre": "ATENCIÓN", "color": "#E06A55", "tinte": "#FCECE8", "icono": "💬"},
     "HISTERIQUEO": {"nombre": "HISTERIQUEO", "color": "#D9A800", "tinte": "#FDF6DA", "icono": "⚡"},
     "RED_FLAG": {"nombre": "HISTERIQUEO", "color": "#B82025", "tinte": "#F9E1E2", "icono": "🚩"},
-    "EXCUSAS": {"nombre": "EXCUSAS", "color": "#E88D2A", "tinte": "#FDF0E1", "icono": "💭"},
+    "EXCUSAS": {"nombre": "EXCUSAS", "color": "#6C4AB6", "tinte": "#EEE8F8", "icono": "💭"},  # v1.7: violeta (antes mostaza)
     "REALIDAD": {"nombre": "REALIDAD", "color": "#2E6F5E", "tinte": "#E2F0EC", "icono": "🚪"},
 }
 
@@ -84,7 +107,10 @@ def leer_md(ruta):
                     avisos.append(f"No pude leer nombre/copias en: {c[0]}")
                     continue
                 nombre, copias = m2.group(1).strip(), int(m2.group(2))
-                carta = {
+                # v1.7: marca de kit ✦ (todas las copias) o ✦1 (solo una copia)
+                mk = re.search(r"✦\s*(\d+)?", c[0])
+                kit = (int(mk.group(1)) if mk.group(1) else copias) if mk else 0
+                carta = {"kit": kit,
                     "nombre": nombre, "copias": copias, "familia": familia, "icono": c[1].strip(),
                     "etiquetas": [e.strip() for e in limpiar(c[2]).split("·") if e.strip()],
                     "regla": limpiar(c[3]), "frase": italica(c[4]),
@@ -133,6 +159,7 @@ def e(txt):
 
 
 def html_carta(c, idx, total, dilemas):
+    """Revisión 1.7: ícono de familia grande en el borde, marca de kit ✦, ↺ en Red Flags y «¡Amigo!» sin acción."""
     rf = "SENAL" in "".join(c["etiquetas"]).replace("Ñ", "N")
     fam = FAMILIAS["RED_FLAG" if rf else c["familia"]]
     insignias = []
@@ -150,6 +177,7 @@ def html_carta(c, idx, total, dilemas):
         insignias.append('<span class="ins capricho">PAGA CAPRICHOS</span>')
     if rf:
         insignias.append('<span class="ins senal">🚩 SEÑAL</span>')
+        insignias.append('<span class="ins vuelve" title="Si paga un Capricho, vuelve al mazo">↺ AL MAZO</span>')
 
     etiquetas = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in c["etiquetas"] if t.upper() not in ("SEÑAL", "SENAL"))
 
@@ -167,8 +195,10 @@ def html_carta(c, idx, total, dilemas):
             d = {"negarse": "?", "aceptar": "?"}
         cuerpo = (
             '<p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p>'
-            '<p class="regla modo"><b>B · ¡Amigo!:</b> apuntá a otro. Elige (vos no cobrás):</p>'
-            f'<div class="dilema"><div><span class="dt">NEGARSE</span>{e(d["negarse"])}</div><div><span class="dt">ACEPTAR</span>{e(d["aceptar"])}</div></div>'
+            '<p class="regla modo"><b>B · ¡Amigo!</b> (no gasta acción, 1 por turno): apuntá a otro. Elige (vos no cobrás):</p>'
+            f'<div class="dilema"><div><span class="dt">NEGARSE</span>{e(d["negarse"])}'
+            '<span class="renglon">Esta vez va a cambiar porque…</span></div>'
+            f'<div><span class="dt">ACEPTAR</span>{e(d["aceptar"])}</div></div>'
         )
 
     return f"""
@@ -178,12 +208,16 @@ def html_carta(c, idx, total, dilemas):
   <div class="ins-fila">{''.join(insignias)}</div>
   <div class="cuerpo">{cuerpo}</div>
   <p class="frase">“{html.escape(c['frase'])}”</p>
-  <div class="pie"><span>MIGAJEROS</span><span>{idx}/{total}</span></div>
+  <div class="pie"><span>MIGAJEROS{' · <b class="kit-marca">✦ KIT</b>' if idx <= c.get("kit", 0) else ''}</span><span>{idx}/{total}</span></div>
+  <span class="famgrande">{fam['icono']}</span>
 </div>"""
 
 
-def html_conquista(q):
+def html_conquista(q, mods=None):
     estrellas = "★" * q["estrellas"] + "☆" * (5 - q["estrellas"])
+    mt = (mods or {}).get(q["nombre"])
+    meta = ('<div class="qmeta"><span class="qmt">👑 META</span>' + "".join(
+        f'<span class="qm"><b>{mt[n]}</b><i>{n}J</i></span>' for n in ("3", "4", "5", "6") if n in mt) + '</div>') if mt else ""
     caps = "".join(
         f'<div class="cap"><span class="cn">C{c["n"]}</span><span class="cp">{e(c["pide"])}</span><span class="pago">{c["paga"]} 🍞</span></div>'
         for c in q["caprichos"])
@@ -191,6 +225,7 @@ def html_conquista(q):
 <div class="conquista">
   <div class="qcab"><span>👑 LA CONQUISTA</span><span class="estr" title="Dificultad">{estrellas}</span></div>
   <h2>{html.escape(q['nombre'])}</h2>
+  {meta}
   <p class="qfrase">“{html.escape(q['frase'].strip('“”'))}”</p>
   <div class="ilus">ilustración</div>
   <div class="caps"><div class="capt">CAPRICHOS · entregá las cartas y cobrá</div>{caps}</div>
@@ -252,34 +287,149 @@ CSS_CARTAS = """
 .dilema div { background: var(--t); border-radius: 1mm; padding: 1mm; font-size: 6pt; line-height: 1.15; border: .15mm solid var(--c); }
 .dilema .dt { display: block; font-weight: 800; font-size: 5.8pt; color: var(--c); margin-bottom: .4mm; }
 .qfrase, .frase { quotes: none; }
+.carta { position: relative; }
+.famgrande { position: absolute; right: 1.6mm; bottom: 4.2mm; font-size: 15pt; line-height: 1; opacity: .22; pointer-events: none; }
+.carta .cab { border-bottom-width: 1.4mm; }
+.ins.vuelve { background: #fff; }
+.kit-marca { color: var(--c); letter-spacing: .04em; }
+.renglon { display: block; margin-top: .6mm; padding-top: .9mm; border-top: .2mm dashed var(--c); font-style: italic; font-size: 5.3pt; color: #777; }
 .frase { margin: 0; font-size: 6.6pt; font-style: italic; line-height: 1.2; color: #555; text-align: center; min-height: 7mm; display: flex; align-items: center; justify-content: center; }
 """
+
+# ----------------------------------------------------------------------------- mapa de la mesa (revisión 1.6)
+def _naipe(x, y, color=None, icono="", w=60, h=84, rot=0, pila=0):
+    """Carta mini del mapa: boca arriba (color de familia) o boca abajo (dorso bordó) si color es None."""
+    out = []
+    for k in range(pila, -1, -1):
+        dx = dy = -k * 5
+        if color:
+            cuerpo = (f'<rect x="{x + dx}" y="{y + dy}" width="{w}" height="{h}" rx="6" fill="#fff" stroke="{color}" stroke-width="3"/>'
+                      f'<rect x="{x + dx}" y="{y + dy}" width="{w}" height="14" rx="6" fill="{color}"/>')
+        else:
+            cuerpo = (f'<rect x="{x + dx}" y="{y + dy}" width="{w}" height="{h}" rx="6" fill="url(#dorso)" stroke="#7A1C24" stroke-width="3"/>')
+        out.append(cuerpo)
+    if icono:
+        out.append(f'<text x="{x + w / 2}" y="{y + h / 2 + 12}" text-anchor="middle" font-size="30">{icono}</text>')
+    g = "".join(out)
+    if rot:
+        g = f'<g transform="rotate({rot} {x + w / 2} {y + h / 2})">{g}</g>'
+    return g
+
+
+def _rotulo(x, y, txt, tam=19, peso=700, color="#232323", ancla="middle"):
+    return f'<text x="{x}" y="{y}" text-anchor="{ancla}" font-size="{tam}" font-weight="{peso}" fill="{color}">{html.escape(txt)}</text>'
+
+
+def svg_mapa():
+    """Esquema de la mesa (viewBox en décimas de mm: 570 × 590 ≈ 57 × 59 mm)."""
+    F = {k: v["color"] for k, v in FAMILIAS.items()}
+    B = "#7A1C24"
+    p = []
+    # los demás jugadores (arriba)
+    for cx in (115, 285, 455):
+        p.append(f'<rect x="{cx - 62}" y="4" width="124" height="34" rx="8" fill="#fff" stroke="#c9b9a6" stroke-width="2" stroke-dasharray="6 4"/>')
+        p.append(_rotulo(cx, 28, "rival", 17, 600, "#8a7a68"))
+    p.append(f'<rect x="4" y="48" width="562" height="300" rx="22" fill="#FAF3E8" stroke="{B}" stroke-width="3"/>')
+    p.append(_rotulo(285, 72, "AL CENTRO", 16, 800, B))
+    # mazo y Archivo del Chat (izquierda)
+    p.append(_naipe(28, 98, None, pila=2))
+    p.append(_rotulo(54, 206, "Mazo", 18))
+    p.append(_rotulo(54, 226, "boca abajo", 15, 400, "#666"))
+    p.append(_naipe(128, 96, "#9a9a9a", "🗑️", rot=-8))
+    p.append(_rotulo(160, 206, "Archivo", 18))
+    p.append(_rotulo(160, 226, "del Chat", 18))
+    # Conquista (centro)
+    p.append(f'<rect x="236" y="84" width="98" height="138" rx="8" fill="#fff" stroke="{B}" stroke-width="4"/>'
+             f'<rect x="236" y="84" width="98" height="22" rx="8" fill="{B}"/>'
+             f'<text x="285" y="170" text-anchor="middle" font-size="42">👑</text>')
+    p.append(_rotulo(285, 244, "Conquista", 19, 800, B))
+    # Banco (derecha)
+    for i, (bx, by, cinco) in enumerate(((410, 120, 0), (450, 112, 1), (490, 126, 0), (428, 158, 0), (470, 160, 1), (508, 164, 0), (448, 196, 0))):
+        p.append(f'<circle cx="{bx}" cy="{by}" r="17" fill="#fff" stroke="{"#D9A800" if cinco else "#232323"}" stroke-width="{6 if cinco else 2.5}"/>'
+                 f'<text x="{bx}" y="{by + 6}" text-anchor="middle" font-size="16" font-weight="800">{5 if cinco else 1}</text>')
+    p.append(_rotulo(460, 244, "🍞 Banco", 19))
+    # Mercado
+    for i, fam in enumerate(("ATENCION", "EXCUSAS", "HISTERIQUEO")):
+        p.append(_naipe(190 + i * 66, 258, F[fam], FAMILIAS[fam]["icono"], h=62))
+    p.append(_rotulo(100, 290, "Mercado:", 19, 800, B))
+    p.append(_rotulo(100, 312, "3 boca arriba", 15, 400, "#666"))
+    # zona de cada jugador
+    p.append(f'<rect x="4" y="360" width="562" height="226" rx="16" fill="#fff" stroke="{B}" stroke-width="2.5" stroke-dasharray="9 5"/>')
+    p.append(_rotulo(285, 382, "FRENTE A CADA JUGADOR", 16, 800, B))
+    for i, fam in enumerate(("ATENCION", "HISTERIQUEO", "EXCUSAS")):
+        p.append(_naipe(26 + i * 70, 402, F[fam], FAMILIAS[fam]["icono"], pila=1))
+    p.append(_naipe(236, 402, None, "🙈", pila=1))
+    p.append(f'<path d="M20 500 v8 h282 v-8" fill="none" stroke="{B}" stroke-width="2.5"/>')
+    p.append(_rotulo(161, 528, "Inversión: 3 montones boca", 16, 700))
+    p.append(_rotulo(161, 547, "arriba + negación boca abajo", 16, 700))
+    p.append(_rotulo(372, 456, "🍞", 34, 400))
+    p.append(_rotulo(372, 528, "Tus Migajas", 17, 800, B))
+    for k, ang in enumerate((-15, -5, 5, 15)):
+        p.append(f'<g transform="rotate({ang} 490 580)">{_naipe(462, 414, None, w=56, h=80)}</g>')
+    p.append(_rotulo(490, 528, "✋ Mano", 17, 800, B))
+    p.append(_rotulo(490, 547, "máx. 5", 15, 400, "#666"))
+    p.append(_rotulo(285, 578, "▼ vos", 15, 700, "#8a7a68"))
+    return ('<svg class="mesa" viewBox="0 0 570 590" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">'
+            '<defs><pattern id="dorso" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            '<rect width="10" height="10" fill="#7A1C24"/><rect width="4" height="10" fill="#93323a"/></pattern></defs>'
+            + "".join(p) + '</svg>')
+
+
+def html_mapa():
+    return f"""
+<div class="mapa">
+  <div class="mcab"><span>🗺️ MAPA DE LA MESA</span><span class="tag">ARMADO</span></div>
+  {svg_mapa()}
+  <p class="kit"><b>✦ Kit:</b> separá las 18 cartas con ✦; cada uno toma 1 Atención, 1 Histeriqueo y 1 Excusa.
+    Archivo en abanico.</p>
+  <div class="pie"><span>MIGAJEROS</span><span>mapa de la mesa</span></div>
+</div>"""
+
+
+CSS_MAPA = """
+.mapa { width: 63mm; height: 88mm; border: 0.2mm solid #d6d6d6; padding: 3mm 3.2mm 2.4mm; display: flex; flex-direction: column; gap: 1.2mm; background: #fff; overflow: hidden; }
+.mcab { display: flex; justify-content: space-between; align-items: center; border-bottom: 0.8mm solid #7A1C24; padding-bottom: 1mm;
+  font-size: 6.5pt; font-weight: 800; letter-spacing: .06em; color: #7A1C24; }
+.mcab .tag { font-size: 5.6pt; padding: .3mm 1.2mm; border-radius: 1mm; background: #FAF3E8; color: #333; border: 0.15mm solid #7A1C24; letter-spacing: 0; }
+.mesa { width: 100%; height: auto; display: block; }
+.kit { margin: 0; font-size: 6.4pt; line-height: 1.2; background: #FAF3E8; border-radius: 1.2mm; padding: .9mm 1.3mm; }
+.kit b { color: #7A1C24; }
+.mapa .pie { margin-top: auto; }
+.mapa-zona { position: absolute; top: 30mm; }
+"""
+
 
 CSS_CONQ = """
 @page { size: 297mm 210mm; }
 .hoja { width: 297mm; height: 210mm; }
-.grilla { position: absolute; left: 48.5mm; top: 30mm; display: grid; grid-template-columns: repeat(2, 100mm); grid-template-rows: 150mm; }
-.conquista { width: 100mm; height: 150mm; border: .25mm solid #d6d6d6; padding: 5mm; display: flex; flex-direction: column; gap: 2.4mm; overflow: hidden; }
-.qcab { display: flex; justify-content: space-between; font-size: 8pt; font-weight: 800; letter-spacing: .08em; color: #7A1C24; border-bottom: 1mm solid #7A1C24; padding-bottom: 1.4mm; }
-.estr { color: #D9A800; font-size: 11pt; letter-spacing: .05em; }
-.conquista h2 { margin: 0; font-size: 18pt; line-height: 1.05; }
-.qfrase { margin: 0; font-style: italic; font-size: 9pt; color: #555; }
-.ilus { height: 30mm; border: .3mm dashed #ccc; border-radius: 2mm; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 8pt; }
-.caps { display: flex; flex-direction: column; gap: 1.6mm; }
-.capt { font-size: 7pt; font-weight: 800; letter-spacing: .06em; color: #7A1C24; }
-.cap { display: grid; grid-template-columns: 8mm 1fr 14mm; align-items: center; gap: 2mm; background: #FAF3E8; border-radius: 1.6mm; padding: 2mm; }
-.cn { font-weight: 800; font-size: 10pt; color: #7A1C24; }
-.cp { font-size: 8.8pt; line-height: 1.2; }
-.pago { font-weight: 800; font-size: 11pt; text-align: right; }
-.mania { margin-top: auto; border: .4mm solid #2E6F5E; border-radius: 2mm; padding: 2.2mm; font-size: 8.4pt; line-height: 1.25; display: flex; flex-direction: column; gap: 1mm; }
-.mania b { color: #2E6F5E; font-size: 8pt; letter-spacing: .04em; }
+.grilla { position: absolute; left: 43.5mm; top: 45mm; display: grid; grid-template-columns: repeat(3, 70mm); grid-template-rows: 120mm; }
+.conquista { width: 70mm; height: 120mm; border: .25mm solid #d6d6d6; padding: 3.4mm; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; }
+.qcab { display: flex; justify-content: space-between; font-size: 6.4pt; font-weight: 800; letter-spacing: .08em; color: #7A1C24; border-bottom: .8mm solid #7A1C24; padding-bottom: 1mm; }
+.estr { color: #D9A800; font-size: 9pt; letter-spacing: .05em; }
+.qmeta { display: grid; grid-template-columns: auto repeat(4, 1fr); align-items: center; gap: 1mm; padding: 1mm 1.6mm;
+  border-radius: 1.6mm; background: #7A1C24; color: #FAF3E8; }
+.qmeta .qmt { font-size: 6.4pt; font-weight: 800; letter-spacing: .05em; }
+.qmeta .qm { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.qmeta .qm b { font-size: 13pt; color: #F4C430; }
+.qmeta .qm i { font-style: normal; font-size: 5.6pt; opacity: .85; }
+.conquista h2 { margin: 0; font-size: 13pt; line-height: 1.05; }
+.qfrase { margin: 0; font-style: italic; font-size: 7pt; color: #555; }
+.ilus { height: 16mm; border: .3mm dashed #ccc; border-radius: 2mm; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 7pt; }
+.caps { display: flex; flex-direction: column; gap: 1.1mm; }
+.capt { font-size: 5.8pt; font-weight: 800; letter-spacing: .06em; color: #7A1C24; }
+.cap { display: grid; grid-template-columns: 6mm 1fr 10mm; align-items: center; gap: 1.4mm; background: #FAF3E8; border-radius: 1.4mm; padding: 1.3mm 1.5mm; }
+.cn { font-weight: 800; font-size: 8pt; color: #7A1C24; }
+.cp { font-size: 7pt; line-height: 1.18; }
+.pago { font-weight: 800; font-size: 9pt; text-align: right; }
+.mania { margin-top: auto; border: .4mm solid #2E6F5E; border-radius: 2mm; padding: 1.6mm; font-size: 6.8pt; line-height: 1.2; display: flex; flex-direction: column; gap: .7mm; }
+.mania b { color: #2E6F5E; font-size: 6.6pt; letter-spacing: .04em; }
 .pie { font-size: 6.5pt; }
 """
 
 # Achica la tipografía de una carta si el texto no entra (nada se desborda).
 JS_AJUSTE = """
 <script>
-for (const sel of ['.carta', '.conquista']) {
+for (const sel of ['.carta', '.conquista', '.mapa']) {
   document.querySelectorAll(sel).forEach(card => {
     for (let paso = 0; paso < 25 && card.scrollHeight > card.clientHeight + 1; paso++) {
       card.querySelectorAll('.regla, .dilema div, .frase, .tit h2, .cp, .mania').forEach(el => {
@@ -288,6 +438,8 @@ for (const sel of ['.carta', '.conquista']) {
       });
     }
     if (card.scrollHeight > card.clientHeight + 1) card.setAttribute('data-desborde', '1');
+    const pie = card.querySelector('.pie'), prev = pie && pie.previousElementSibling;
+    if (pie && prev) card.setAttribute('data-holgura-px', Math.round(pie.getBoundingClientRect().top - prev.getBoundingClientRect().bottom));
   });
 }
 document.body.setAttribute('data-listo', '1');
@@ -316,15 +468,30 @@ def planchas_cartas(cartas, dilemas, version):
     return hojas, len(lista)
 
 
-def planchas_conquistas(conquistas, version):
+def planchas_conquistas(conquistas, version, copias_mapa=2):
+    """Revisión 1.7: Conquistas tarot (70 × 120 mm), 3 por hoja apaisada, con la meta por escala. En las primeras
+    `copias_mapa` hojas las Conquistas se corren a la izquierda y al costado entra el Mapa de la mesa (63 × 88 mm)."""
     hojas = []
-    for h in range(0, len(conquistas), 2):
-        grupo = [html_conquista(q) for q in conquistas[h:h + 2]]
-        n = h // 2 + 1
+    metas = metas_por_escala()
+    por_hoja = 3
+    total_h = (len(conquistas) + por_hoja - 1) // por_hoja
+    for h in range(0, len(conquistas), por_hoja):
+        grupo = [html_conquista(q, metas) for q in conquistas[h:h + por_hoja]]
+        n = h // por_hoja + 1
+        con_mapa = n <= copias_mapa
+        x0 = 10 if con_mapa else (297 - 70 * len(grupo)) / 2
+        y0 = 45
+        mapa = ""
+        if con_mapa:
+            xm = x0 + 70 * len(grupo) + 7
+            mapa = (f'<div class="mapa-zona" style="left:{xm}mm;top:{y0}mm">{html_mapa()}</div>'
+                    f'{marcas_corte(1, 1, 63, 88, xm, y0, largo=3)}')
         hojas.append(
-            f'<section class="hoja" id="q{n}"><div class="rotulo" style="left:48.5mm;top:10mm">MIGAJEROS · Conquistas 100 × 150 mm · '
-            f'hoja {n}/{(len(conquistas) + 1) // 2} · {html.escape(version)} · imprimir al 100%, A4 apaisada</div>'
-            f'<div class="grilla">{"".join(grupo)}</div>{marcas_corte(len(grupo), 1, 100, 150, 48.5, 30)}</section>')
+            f'<section class="hoja" id="q{n}"><div class="rotulo" style="left:{x0}mm;top:{y0 - 14}mm">MIGAJEROS · Conquistas tarot 70 × 120 mm'
+            f'{" + mapa de la mesa 63 × 88 mm" if con_mapa else ""} · '
+            f'hoja {n}/{total_h} · {html.escape(version)} · imprimir al 100%, A4 apaisada</div>'
+            f'<div class="grilla" style="left:{x0}mm;top:{y0}mm">{"".join(grupo)}</div>'
+            f'{marcas_corte(len(grupo), 1, 70, 120, x0, y0, largo=3 if con_mapa else 6)}{mapa}</section>')
     return hojas
 
 
@@ -350,36 +517,84 @@ def leer_extras(ruta):
 
 
 def html_referencia(tabla):
+    """Revisión 1.7: cara B de la tarjeta de referencia: solo lo que suma el juego completo a «Amor Fugaz»."""
     filas_t = ""
-    for clave, etiqueta in (("Meta del Rey", "👑 Meta"), ("Red Flags para Darse Cuenta", "🚩 para salir"),
-                            ("Tope de Migajas para salir", "🍞 máx. para salir"), ("Migajas iniciales", "🍞 al empezar")):
+    for clave, etiqueta in (("Red Flags para Darse Cuenta", "🚩 para salir"),
+                            ("Tope de Migajas para salir", "🍞 máx. al salir"), ("Migajas iniciales", "🍞 al empezar")):
         vals = tabla.get(clave)
         if vals:
             vals = [v.replace(" o menos", "").replace("sin tope", "—").replace(" · ", "·") for v in vals]
             filas_t += f"<tr><th>{etiqueta}</th>" + "".join(f"<td>{html.escape(v)}</td>" for v in vals) + "</tr>"
     return f"""
 <div class="carta ref" style="--c:#7A1C24;--t:#FAF3E8">
-  <div class="cab"><span class="fam">📋 REFERENCIA</span><span class="tags"><span class="tag">TU TURNO</span></span></div>
+  <div class="cab"><span class="fam">📋 JUEGO COMPLETO</span><span class="tags"><span class="tag">CARA B · LO QUE SE SUMA</span></span></div>
+  <p class="gana">Es «Amor Fugaz» con <b>tres cosas más</b> (y más 🚩 para salir):</p>
   <ol class="pasos">
-    <li><b>Renta y robo:</b> 3 en un montón = +1 🍞. Robá 1.</li>
-    <li><b>Un trato</b> con otro jugador. Tu socio cobra +1 🍞.</li>
-    <li><b>Dos acciones:</b> Capricho (máx. 1) · jugar carta · Mercado 2 🍞 · Releer 3 🍞 · Renovar.</li>
-    <li><b>Cierre:</b> máx. 5 en mano + 1 en el Borrador.</li>
+    <li><b>👑 Meta:</b> la impresa en la Conquista para tu mesa (3 · 4 · 5 · 6J).</li>
+    <li><b>🌀 Manía</b> de la Conquista: vale toda la partida.</li>
+    <li><b>📜 Releer el Chat:</b> 1 acción, 3 🍞, cualquier carta del Archivo.</li>
   </ol>
-  <p class="nota"><b>Inversión:</b> máx. 5. La 6.ª = <b>Crisis</b>: conservás 1, el resto al mazo, 1 🍞 a tu derecha.</p>
   <table class="esc"><tr><th></th><th>3J</th><th>4J</th><th>5J</th><th>6J</th></tr>{filas_t}</table>
-  <p class="nota"><b>💡 Salir:</b> no ser líder + Inversión vacía. <b>«¡Amigo!»:</b> el otro elige negarse o aceptar; vos no cobrás.</p>
-  <div class="pie"><span>MIGAJEROS</span><span>referencia</span></div>
+  <p class="nota"><b>💡 Salir:</b> 🚩 en mano + tope de 🍞 + no ser líder + Inversión vacía.</p>
+  <p class="nota"><b>🙋 Con 5–6: «¿Quién me da bola?»</b> Decí qué buscás, cada uno ofrece una vez, elegís una o ninguna.</p>
+  <div class="pie"><span>MIGAJEROS</span><span>referencia · cara B</span></div>
+</div>"""
+
+
+# Modo introductorio «Amor Fugaz» (revisión 1.7: meta 22 en todas las escalas). Si el GDD trae la fila "Meta Amor Fugaz", se usa esa.
+AMOR_FUGAZ = {"meta": "22", "red_flags": "2"}
+
+
+def html_amor_fugaz(tabla):
+    """Revisión 1.7: cara A de la tarjeta de referencia: «Amor Fugaz» completo."""
+    meta = AMOR_FUGAZ["meta"]
+    fila = next((v for k, v in tabla.items() if "amor fugaz" in k.lower() and "meta" in k.lower()), None)
+    if fila and len(fila) == 4 and len(set(fila)) == 1:
+        meta = fila[0]
+    elif fila:
+        avisos.append(f"La meta de «Amor Fugaz» no es igual en todas las escalas: {fila}")
+    return f"""
+<div class="carta ref fugaz" style="--c:#C2185B;--t:#FBE7EF">
+  <div class="cab"><span class="fam">💘 AMOR FUGAZ</span><span class="tags"><span class="tag">CARA A · 15 MIN</span></span></div>
+  <div class="ganar">
+    <div><b>👑 {html.escape(meta)} 🍞</b><span>con cualquier cantidad de jugadores</span></div>
+    <div><b>💡 {AMOR_FUGAZ["red_flags"]} 🚩</b><span>(3 con 5–6 J) · sin tope de 🍞 · no ser líder · Inversión vacía</span></div>
+  </div>
+  <ol class="pasos">
+    <li><b>Robá.</b> Montón de 3 = +1 🍞. Robá 1.</li>
+    <li><b>Tratá</b> con uno: cartas y/o 🍞. Socio +1 🍞.
+      <span class="prom">👀 Visto: contá hasta 10 · 1 contraoferta · 🤞 prometer vale.</span></li>
+    <li><b>2 acciones:</b> Capricho (máx. 1) · carta · Mercado 2 🍞 · Renovar.
+      <span class="prom">🫂 Gratis: un «¡Amigo!» por turno.</span></li>
+    <li><b>Cerrá</b> con máx. 5 en mano.</li>
+  </ol>
+  <p class="nota"><b>Inversión</b> máx. 5: la 6.ª es <b>Crisis</b> (te quedás 1, pagás 1 🍞). <b>⚡</b> una por efecto, sin respuesta.</p>
+  <p class="nota prim">1.ª partida: <b>El Casi Algo</b>, sin su Manía.</p>
+  <div class="pie"><span>MIGAJEROS</span><span>referencia · cara A</span></div>
 </div>"""
 
 
 CSS_REF = """
-.ref .pasos { margin: 0; padding-left: 4mm; font-size: 6.6pt; line-height: 1.22; display: flex; flex-direction: column; gap: .7mm; }
-.ref .nota { margin: 0; font-size: 6.2pt; line-height: 1.2; background: var(--t); border-radius: 1.2mm; padding: 1mm 1.4mm; }
-.ref .esc { border-collapse: collapse; width: 100%; font-size: 6pt; }
-.ref .esc th, .ref .esc td { border: .15mm solid #d9cfc0; padding: .5mm .6mm; text-align: center; }
+.ref { gap: 1.1mm; }
+.ref .pie { margin-top: auto; }
+.ref .gana { margin: 0; font-size: 7.2pt; line-height: 1.2; text-align: center; }
+.ref .pasos { margin: 0; padding-left: 3.8mm; font-size: 6.9pt; line-height: 1.2; display: flex; flex-direction: column; gap: .6mm; }
+.ref .pasos b { color: var(--c); }
+.ref .prom { display: block; margin-top: .4mm; font-weight: 700; color: #232323; }
+.ref .nota { margin: 0; font-size: 6.4pt; line-height: 1.18; background: var(--t); border-radius: 1.2mm; padding: .8mm 1.3mm; }
+.ref .esc { border-collapse: collapse; width: 100%; font-size: 6pt; line-height: 1.1; }
+.ref .esc th, .ref .esc td { border: .15mm solid #d9cfc0; padding: .25mm .6mm; text-align: center; }
 .ref .esc th:first-child { text-align: left; white-space: nowrap; }
 .ref .esc tr:first-child th { background: #7A1C24; color: #fff; }
+.fugaz .pasos { font-size: 7.2pt; gap: .9mm; }
+.fugaz .nota { font-size: 6.6pt; padding: 1mm 1.4mm; }
+.fugaz { gap: 1.6mm; }
+.fugaz .lema { margin: 0; font-size: 7.6pt; font-style: italic; text-align: center; color: #555; }
+.fugaz .ganar { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; }
+.fugaz .ganar div { background: var(--c); color: #fff; border-radius: 1.4mm; padding: 1.2mm 1.2mm; font-size: 6.2pt; line-height: 1.15; text-align: center; }
+.fugaz .ganar b { display: block; font-size: 12pt; line-height: 1.1; margin-bottom: .3mm; }
+.fugaz .fuera { background: #fff; border: .25mm dashed var(--c); }
+.fugaz .prim { font-size: 7pt; text-align: center; background: none; padding: 0; }
 """
 
 CSS_FICHAS = """
@@ -396,24 +611,39 @@ CSS_FICHAS = """
 """
 
 
-def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6):
-    refs = [html_referencia(tabla) for _ in range(copias_ref)]
+def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6, copias_fugaz=6):
+    """Revisión 1.7. Hoja 1: 6 caras A («Amor Fugaz») + 3 caras B (juego completo). Hoja 2: las otras 3 caras B arriba
+    y las fichas abajo. Se recortan y se pegan espalda con espalda (o se enfundan juntas en un folio)."""
+    tarjetas = [html_amor_fugaz(tabla) for _ in range(copias_fugaz)] + [html_referencia(tabla) for _ in range(copias_ref)]
     hojas = []
-    for h in range(0, len(refs), 9):
-        grupo = refs[h:h + 9]
-        filas = (len(grupo) + 2) // 3
-        hojas.append(
-            f'<section class="hoja"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · tarjetas de referencia 63 × 88 mm '
-            f'(1 por jugador) · {html.escape(version)} · imprimir al 100%</div>'
-            f'<div class="grilla">{"".join(grupo)}</div>{marcas_corte(3, filas, 63, 88, 10.5, 16.5, largo=4)}</section>')
+    primera, resto = tarjetas[:9], tarjetas[9:]
+    filas = (len(primera) + 2) // 3
+    hojas.append(
+        f'<section class="hoja"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · tarjeta de referencia 63 × 88 mm: cara A «Amor Fugaz» + cara B juego completo '
+        f'(pegá una A y una B espalda con espalda: 1 por jugador) · {html.escape(version)} · imprimir al 100%</div>'
+        f'<div class="grilla">{"".join(primera)}</div>{marcas_corte(3, filas, 63, 88, 10.5, 16.5, largo=4)}</section>')
     unos, cincos = fichas
     lista = [f'<div class="ficha"><div><b>1</b><span>🍞</span></div></div>'] * unos + \
             [f'<div class="ficha cinco"><div><b>5</b><span>🍞</span></div></div>'] * cincos
-    for h in range(0, len(lista), 9 * 12):
+    # Con 3 tarjetas arriba entran 8 filas de fichas (72); sin tarjetas, 12 filas.
+    por_hoja = 9 * 8 if resto else 9 * 12
+    for h in range(0, max(len(lista), 1), por_hoja):
+        cartas_arriba = ""
+        top_fichas, top_titulo = 18, 6
+        if resto and h == 0:
+            grupo = resto[:3]
+            resto = resto[3:]
+            cartas_arriba = (f'<div class="rotulo" style="left:10.5mm;top:4mm">MIGAJEROS · referencia, cara B (juego completo) 63 × 88 mm · '
+                             f'{html.escape(version)} · imprimir al 100%</div>'
+                             f'<div class="grilla" style="top:13mm">{"".join(grupo)}</div>'
+                             f'{marcas_corte(len(grupo), 1, 63, 88, 10.5, 13, largo=4)}')
+            top_titulo, top_fichas = 108, 112
         hojas.append(
-            f'<section class="hoja"><div class="titulo-fichas">MIGAJEROS · fichas de Migajas: {unos} de 1 y {cincos} de 5 '
-            f'(= {unos + 5 * cincos} Migajas) · círculos de 20 mm · recortá por la línea · imprimir al 100%</div>'
-            f'<div class="fichas">{"".join(lista[h:h + 108])}</div></section>')
+            f'<section class="hoja">{cartas_arriba}<div class="titulo-fichas" style="top:{top_titulo}mm">MIGAJEROS · fichas de Migajas: '
+            f'{unos} de 1 y {cincos} de 5 (= {unos + 5 * cincos} Migajas) · círculos de 20 mm · recortá por la línea · imprimir al 100%</div>'
+            f'<div class="fichas" style="top:{top_fichas}mm">{"".join(lista[h:h + por_hoja])}</div></section>')
+    if resto:
+        avisos.append(f"Quedaron {len(resto)} tarjetas sin lugar en las planchas de referencia")
     return hojas
 
 # ----------------------------------------------------------------------------- PDF con Chrome
@@ -467,8 +697,18 @@ def main():
     total = sum(por_fam.values())
     rf = sum(c["copias"] for c in cartas if any("SEÑAL" in t for t in c["etiquetas"]))
     dc = sum(c["copias"] for c in cartas if c["nombre"].startswith("Darse Cuenta"))
+    kit = {}
+    for c in cartas:
+        kit[c["familia"]] = kit.get(c["familia"], 0) + c.get("kit", 0)
+    if any(kit.get(f, 0) != 6 for f in ("ATENCION", "HISTERIQUEO", "EXCUSAS")):
+        avisos.append(f"Marcas de kit ✦ por familia: {kit} (se esperaban 6 en Atención, Histeriqueo y Excusas)")
+    # Mazo fijo (reglamento v1.4, igual que v1.3): 72 cartas comunes + 8 Conquistas, iguales en 3, 4, 5 y 6 jugadores
     if total != 72:
-        avisos.append(f"El catálogo suma {total} cartas (se esperaban 72)")
+        avisos.append(f"El catálogo suma {total} cartas (el mazo es fijo de 72)")
+    if rf != 9:
+        avisos.append(f"El catálogo tiene {rf} Red Flags (el mazo fijo lleva 9)")
+    if dc != 4:
+        avisos.append(f"El catálogo tiene {dc} Darse Cuenta (el mazo fijo lleva 4)")
     if len(conquistas) != 8:
         avisos.append(f"Hay {len(conquistas)} Conquistas (se esperaban 8)")
 
@@ -477,7 +717,7 @@ def main():
     html_c = salida / "cartas_comunes_A4.html"
     html_q = salida / "conquistas_A4.html"
     html_c.write_text(documento("Migajeros · cartas comunes", CSS_CARTAS, hojas_c), encoding="utf-8")
-    html_q.write_text(documento("Migajeros · Conquistas", CSS_CONQ, hojas_q), encoding="utf-8")
+    html_q.write_text(documento("Migajeros · Conquistas y mapa de la mesa", CSS_CONQ + CSS_MAPA, hojas_q), encoding="utf-8")
     tabla, fichas = leer_extras(md)
     hojas_r = planchas_referencia_y_fichas(tabla, fichas, version)
     html_r = salida / "referencia_y_migajas_A4.html"
@@ -487,9 +727,9 @@ def main():
 
     print(f"Reglamento: {md.name} ({version})")
     print(f"Cartas comunes: {n_cartas} ({', '.join(f'{k} {v}' for k, v in por_fam.items())}; {rf} Red Flags, {dc} Darse Cuenta)")
-    print(f"Conquistas: {len(conquistas)}")
+    print(f"Conquistas: {len(conquistas)} · marcas de kit ✦: {sum(c.get('kit', 0) for c in cartas)}")
     print(f"Hojas A4: {len(hojas_c)} de cartas comunes (63×88 mm, 9 por hoja) + {len(hojas_q)} de Conquistas "
-          f"(100×150 mm, 2 por hoja apaisada) + {len(hojas_r)} de referencia y Migajas (6 tarjetas 63×88 mm + "
+          f"(tarot 70×120 mm, 3 por hoja apaisada; mapa de la mesa en las 2 primeras) + {len(hojas_r)} de referencia y Migajas (6 caras A «Amor Fugaz» + 6 caras B 63×88 mm + "
           f"{sum(fichas)} fichas de 20 mm) = {len(hojas_c) + len(hojas_q) + len(hojas_r)}")
 
     if not a.solo_html:

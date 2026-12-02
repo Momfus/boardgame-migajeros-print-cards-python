@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# HTML intermedio que generar_planchas.py usa para imprimir el PDF (se regenera)
+salida/*.html
