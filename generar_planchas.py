@@ -554,7 +554,7 @@ def html_amor_fugaz(tabla):
     elif fila:
         avisos.append(f"La meta de «Amor Fugaz» no es igual en todas las escalas: {fila}")
     return f"""
-<div class="carta ref fugaz" style="--c:#C2185B;--t:#FBE7EF">
+<div class="carta ref fugaz" style="--c:#7A1C24;--t:#F6EBDD">
   <div class="cab"><span class="fam">💘 AMOR FUGAZ</span><span class="tags"><span class="tag">CARA A · 15 MIN</span></span></div>
   <div class="ganar">
     <div><b>👑 {html.escape(meta)} 🍞</b><span>con cualquier cantidad de jugadores</span></div>
@@ -591,22 +591,34 @@ CSS_REF = """
 .fugaz { gap: 1.6mm; }
 .fugaz .lema { margin: 0; font-size: 7.6pt; font-style: italic; text-align: center; color: #555; }
 .fugaz .ganar { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; }
-.fugaz .ganar div { background: var(--c); color: #fff; border-radius: 1.4mm; padding: 1.2mm 1.2mm; font-size: 6.2pt; line-height: 1.15; text-align: center; }
+.fugaz .ganar div { background: radial-gradient(ellipse at 50% 30%, #8A2530 0%, #6B1A21 60%, #4A1117 100%); color: #FAF3E8; box-shadow: inset 0 0 0 .3mm #D9A43A; border-radius: 1.4mm; padding: 1.2mm 1.2mm; font-size: 6.2pt; line-height: 1.15; text-align: center; }
 .fugaz .ganar b { display: block; font-size: 12pt; line-height: 1.1; margin-bottom: .3mm; }
+.fugaz .ganar b { color: #F2C14E; }
+.fugaz .cab { border-bottom-color: #7A1C24; box-shadow: 0 .5mm 0 #D9A43A; }
 .fugaz .fuera { background: #fff; border: .25mm dashed var(--c); }
 .fugaz .prim { font-size: 7pt; text-align: center; background: none; padding: 0; }
 """
 
 CSS_FICHAS = """
 @page { size: 210mm 297mm; }
+@font-face { font-family: 'Lilita One'; src: url(../assets/fonts/i7dPIFZ9Zz-WBtRtedDbYEF8RQ.woff2) format('woff2'); }
 .hoja { width: 210mm; height: 297mm; }
 .fichas { position: absolute; left: 6mm; top: 18mm; display: grid; grid-template-columns: repeat(9, 22mm); gap: 0; }
 .ficha { width: 22mm; height: 22mm; display: flex; align-items: center; justify-content: center; }
-.ficha div { width: 20mm; height: 20mm; border-radius: 50%; border: .3mm solid #232323; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; line-height: 1; }
-.ficha b { font-size: 15pt; }
-.ficha span { font-size: 9pt; }
-.ficha.cinco div { border: 1.2mm solid #D9A800; }
+.ficha .disco { position: relative; width: 20mm; height: 20mm; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #8A2530 0%, #6B1A21 58%, #4A1117 100%);
+  box-shadow: 0 0 0 .2mm #232323; }
+.ficha .anillo { position: absolute; inset: 1.1mm; border-radius: 50%; border: .45mm solid #FAF3E8; }
+.ficha .anillo::after { content: ""; position: absolute; inset: .6mm; border-radius: 50%; border: .25mm dashed #D9A43A; }
+.ficha .num { position: absolute; left: 0; right: 0; top: 3.6mm; text-align: center; font-family: 'Lilita One';
+  font-size: 22pt; line-height: 1; color: #FAF3E8; text-shadow: 0 .35mm 0 #3A0A0F; }
+.ficha .pan { position: absolute; left: 0; right: 0; bottom: 3mm; text-align: center; font-size: 8pt; line-height: 1; }
+.ficha .est { position: absolute; top: 2.3mm; font-size: 4.5pt; line-height: 1; color: #D9A43A; }
+.ficha.cinco .disco { background: radial-gradient(circle at 50% 38%, #F6D77A 0%, #E5B44A 55%, #B98322 100%); }
+.ficha.cinco .anillo { border-color: #6B1A21; border-width: .6mm; }
+.ficha.cinco .anillo::after { border-color: #6B1A21; }
+.ficha.cinco .num { color: #6B1A21; text-shadow: 0 .35mm 0 #FAF3E8; }
+.ficha.cinco .est { color: #6B1A21; }
 .titulo-fichas { position: absolute; left: 6mm; top: 6mm; font-size: 9pt; color: #555; }
 """
 
@@ -623,8 +635,11 @@ def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6, copias_fu
         f'(pegá una A y una B espalda con espalda: 1 por jugador) · {html.escape(version)} · imprimir al 100%</div>'
         f'<div class="grilla">{"".join(primera)}</div>{marcas_corte(3, filas, 63, 88, 10.5, 16.5, largo=4)}</section>')
     unos, cincos = fichas
-    lista = [f'<div class="ficha"><div><b>1</b><span>🍞</span></div></div>'] * unos + \
-            [f'<div class="ficha cinco"><div><b>5</b><span>🍞</span></div></div>'] * cincos
+    def ficha(n, clase=""):
+        return (f'<div class="ficha {clase}"><div class="disco"><div class="anillo"></div>'
+                f'<span class="est" style="left:5.6mm">★</span><span class="est" style="right:5.6mm">★</span>'
+                f'<div class="num">{n}</div><div class="pan">🍞</div></div></div>')
+    lista = [ficha(1)] * unos + [ficha(5, "cinco")] * cincos
     # Con 3 tarjetas arriba entran 8 filas de fichas (72); sin tarjetas, 12 filas.
     por_hoja = 9 * 8 if resto else 9 * 12
     for h in range(0, max(len(lista), 1), por_hoja):

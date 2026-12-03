@@ -13,7 +13,7 @@ python3 generar_planchas.py --solo-html
   - Revisión 1.7: **Excusas en violeta** (antes mostaza), **ícono de familia grande** en el borde, **✦ KIT** en el pie de las 18 cartas del kit, **↺ AL MAZO** en las 9 Red Flags, y en las 4 Darse Cuenta «B · ¡Date Cuenta! (no gasta acción, 1 por turno)» con el renglón *Esta vez va a cambiar porque…* debajo de NEGARSE.
 - `salida/conquistas_A4.pdf`: 8 Conquistas **tarot de 70 × 120 mm**, 3 por hoja A4 apaisada, 3 hojas. Cada una trae **la meta del Rey para 3 · 4 · 5 · 6 jugadores** en números grandes.
   - **🗺️ Mapa de la mesa**, 63 × 88 mm, 2 copias, al costado en las hojas 1 y 2: al centro la Conquista, el Mercado, el mazo, el Archivo del Chat y el Banco; frente a cada jugador, la mano, la Inversión (3 montones + pila boca abajo) y sus Migajas. Ya no hay Borrador. Abajo: cómo se arma el kit con las ✦.
-- `salida/referencia_y_migajas_A4.pdf`, 2 hojas:
+- `salida/referencia_y_migajas_A4.pdf`, 2 hojas (cara «Amor Fugaz» y fichas en bordó y dorado, como el dorso):
   - **Tarjeta de referencia de dos caras** (63 × 88 mm, 1 por jugador): 6 **caras A «Amor Fugaz»** (meta 22, salir con 2 Red Flags sin tope, el turno en 4 pasos con el «¡Date Cuenta!» gratis, 1.ª partida con El Casi Algo) y 6 **caras B «juego completo»** (lo que se suma: meta de la Conquista, Manía, Releer el Chat; tabla de Red Flags, tope y Migajas iniciales; «¿Quién me da bola?» con 5–6). Recortá y pegá una A con una B espalda con espalda, o enfundalas juntas.
   - 72 fichas de Migajas de 20 mm (60 de 1 y 12 de 5, que suman 120), en la hoja 2.
 
