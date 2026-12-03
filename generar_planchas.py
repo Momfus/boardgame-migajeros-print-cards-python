@@ -612,7 +612,12 @@ CSS_FICHAS = """
 .ficha .anillo::after { content: ""; position: absolute; inset: .6mm; border-radius: 50%; border: .25mm dashed #D9A43A; }
 .ficha .num { position: absolute; left: 0; right: 0; top: 3.6mm; text-align: center; font-family: 'Lilita One';
   font-size: 22pt; line-height: 1; color: #FAF3E8; text-shadow: 0 .35mm 0 #3A0A0F; }
-.ficha .pan { position: absolute; left: 0; right: 0; bottom: 3mm; text-align: center; font-size: 8pt; line-height: 1; }
+.ficha .migas { position: absolute; left: 5.5mm; width: 9mm; height: 4.4mm; bottom: 2.3mm; overflow: visible; }
+.ficha .miga { fill: #D9A15A; stroke: #5A2E12; stroke-width: .2; stroke-linejoin: round; }
+.ficha .miga-luz { fill: #F5DFAE; }
+.ficha .miga-poro { fill: #C9924E; }
+.ficha.cinco .miga { fill: #C98A45; }
+.ficha.cinco .migas { bottom: 3.3mm; }
 .ficha .est { position: absolute; top: 2.3mm; font-size: 4.5pt; line-height: 1; color: #D9A43A; }
 .ficha.cinco .disco { background: radial-gradient(circle at 50% 38%, #F6D77A 0%, #E5B44A 55%, #B98322 100%); }
 .ficha.cinco .anillo { border-color: #6B1A21; border-width: .6mm; }
@@ -621,6 +626,29 @@ CSS_FICHAS = """
 .ficha.cinco .est { color: #6B1A21; }
 .titulo-fichas { position: absolute; left: 6mm; top: 6mm; font-size: 9pt; color: #555; }
 """
+
+
+# Migas dibujadas (no emoji): pedacitos irregulares de pan, 1 en la ficha de 1 y 5 en la de 5.
+_MIGAS = [
+    "M-1.7,-0.4 Q-1.5,-1.4 -0.6,-1.3 Q-0.1,-1.9 0.7,-1.4 Q1.7,-1.3 1.6,-0.3 Q2.1,0.6 1.2,1.1 Q0.8,1.8 -0.1,1.4 Q-1.0,1.7 -1.4,0.9 Q-2.1,0.5 -1.7,-0.4 Z",
+    "M-1.4,-0.8 Q-0.9,-1.6 0.1,-1.3 Q1.2,-1.6 1.5,-0.6 Q1.9,0.3 1.1,0.9 Q0.6,1.6 -0.4,1.2 Q-1.5,1.3 -1.6,0.3 Q-2.0,-0.3 -1.4,-0.8 Z",
+    "M-1.2,-1.1 Q-0.2,-1.7 0.8,-1.1 Q1.8,-0.9 1.4,0.2 Q1.5,1.3 0.4,1.3 Q-0.5,1.8 -1.1,1.0 Q-1.9,0.4 -1.6,-0.4 Q-1.6,-0.9 -1.2,-1.1 Z",
+]
+
+
+def svg_migas(n):
+    if n == 1:
+        pos = [(0, 0.1, 1.15, 15)]
+    else:
+        pos = [(-3.0, 0.5, .55, 0), (-1.5, -0.2, .62, 50), (0.1, 0.6, .58, 110), (1.6, -0.1, .6, 160), (3.0, 0.6, .5, 230)]
+    migas = []
+    for i, (x, y, s, r) in enumerate(pos):
+        d = _MIGAS[i % len(_MIGAS)]
+        migas.append(f'<g transform="translate({x} {y}) rotate({r}) scale({s})">'
+                     f'<path d="{d}" class="miga"/><path d="{d}" class="miga-luz" transform="translate(-.15 -.2) scale(.62)"/>'
+                     f'<circle cx=".45" cy=".35" r=".17" class="miga-poro"/><circle cx="-.35" cy="-.15" r=".12" class="miga-poro"/>'
+                     f'<circle cx=".1" cy="-.55" r=".1" class="miga-poro"/></g>')
+    return f'<svg class="migas" viewBox="-4.5 -2.2 9 4.4">{"".join(migas)}</svg>'
 
 
 def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6, copias_fugaz=6):
@@ -638,7 +666,7 @@ def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6, copias_fu
     def ficha(n, clase=""):
         return (f'<div class="ficha {clase}"><div class="disco"><div class="anillo"></div>'
                 f'<span class="est" style="left:5.6mm">★</span><span class="est" style="right:5.6mm">★</span>'
-                f'<div class="num">{n}</div><div class="pan">🍞</div></div></div>')
+                f'<div class="num">{n}</div>{svg_migas(n)}</div></div>')
     lista = [ficha(1)] * unos + [ficha(5, "cinco")] * cincos
     # Con 3 tarjetas arriba entran 8 filas de fichas (72); sin tarjetas, 12 filas.
     por_hoja = 9 * 8 if resto else 9 * 12
