@@ -120,7 +120,7 @@ def leer_md(ruta):
                         avisos.append(f"«{nombre}»: campo '{campo}' vacío")
                 cartas.append(carta)
 
-        # Dilemas de «¡Amigo, Date Cuenta!» (tabla 6.2)
+        # Dilemas de «¡Date Cuenta!» (tabla 6.2)
         if linea.startswith("| Versión") and "NEGARSE" in linea:
             for c in filas_tabla(lineas, i):
                 dilemas[limpiar(c[0])] = {"negarse": limpiar(c[1]), "aceptar": limpiar(c[2])}
@@ -159,7 +159,7 @@ def e(txt):
 
 
 def html_carta(c, idx, total, dilemas):
-    """Revisión 1.7: ícono de familia grande en el borde, marca de kit ✦, ↺ en Red Flags y «¡Amigo!» sin acción."""
+    """Revisión 1.7: ícono de familia grande en el borde, marca de kit ✦, ↺ en Red Flags y «¡Date Cuenta!» sin acción."""
     rf = "SENAL" in "".join(c["etiquetas"]).replace("Ñ", "N")
     fam = FAMILIAS["RED_FLAG" if rf else c["familia"]]
     insignias = []
@@ -195,7 +195,7 @@ def html_carta(c, idx, total, dilemas):
             d = {"negarse": "?", "aceptar": "?"}
         cuerpo = (
             '<p class="regla modo"><b>A · Me di cuenta y salí:</b> ganás si cumplís los requisitos de tu escala.</p>'
-            '<p class="regla modo"><b>B · ¡Amigo!</b> (no gasta acción, 1 por turno): apuntá a otro. Elige (vos no cobrás):</p>'
+            '<p class="regla modo"><b>B · ¡Date Cuenta!</b> (no gasta acción, 1 por turno): apuntá a otro. Elige (vos no cobrás):</p>'
             f'<div class="dilema"><div><span class="dt">NEGARSE</span>{e(d["negarse"])}'
             '<span class="renglon">Esta vez va a cambiar porque…</span></div>'
             f'<div><span class="dt">ACEPTAR</span>{e(d["aceptar"])}</div></div>'
@@ -565,7 +565,7 @@ def html_amor_fugaz(tabla):
     <li><b>Tratá</b> con uno: cartas y/o 🍞. Socio +1 🍞.
       <span class="prom">👀 Visto: contá hasta 10 · 1 contraoferta · 🤞 prometer vale.</span></li>
     <li><b>2 acciones:</b> Capricho (máx. 1) · carta · Mercado 2 🍞 · Renovar.
-      <span class="prom">🫂 Gratis: un «¡Amigo!» por turno.</span></li>
+      <span class="prom">🫂 Un «¡Date Cuenta!» por turno no gasta acción.</span></li>
     <li><b>Cerrá</b> con máx. 5 en mano.</li>
   </ol>
   <p class="nota"><b>Inversión</b> máx. 5: la 6.ª es <b>Crisis</b> (te quedás 1, pagás 1 🍞). <b>⚡</b> una por efecto, sin respuesta.</p>
