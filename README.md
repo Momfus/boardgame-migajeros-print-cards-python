@@ -43,3 +43,17 @@ Si cambiás el reglamento, volvé a correr el script. Lee las tablas del `.md`: 
 `| **Nombre** (copias) | Ícono | Etiqueta | Regla | Frase |`, las cartas nuevas aparecen solas. El rótulo de cada hoja dice la revisión que lee del GDD.
 Las planchas de la revisión 1.6 (Conquistas 100 × 150 con modificador de meta) están en `../historico/rev-1.6/imprimibles/`.
 
+
+## Archivo para imprenta (pliegos SRA3 o A3, doble faz)
+
+```bash
+python3 generar_imprenta.py            # → imprenta/
+```
+
+- `imprenta/Migajeros_imprenta_SRA3.pdf`: 6 pliegos de 450 × 320 mm = 12 páginas (impar = frente, par = dorso). **Es el recomendado.**
+- `imprenta/Migajeros_imprenta_A3.pdf`: lo mismo en 7 pliegos A3 (297 × 420 mm), por si la imprenta no trabaja SRA3.
+- `imprenta/especificaciones_imprenta.pdf`: hoja para la imprenta (papel, volteo, demasía, cortes, contenido de cada pliego).
+- Todo el juego: 72 cartas, 8 Conquistas, 6 tarjetas de referencia (A al frente, B al dorso), 2 mapas y 72 fichas de Migajas en bloques de 12 (21 × 22 mm; guillotina, o sacabocado de 20 mm si las querés redondas).
+- Cada pieza lleva 3 mm de demasía y hay calles de 6 mm entre piezas, así que todos los cortes son rectas de lado a lado. Las marcas de corte van en el margen.
+- Los dorsos están espejados para **volteo lateral** (el pliego se da vuelta como la hoja de un libro). Si la máquina voltea por la cabeza, hay que rearmar el pliego 5.
+- El PDF sale en RGB con las fuentes incrustadas. Chrome no exporta CMYK ni PDF/X: se le pide a la imprenta que convierta en su RIP y una prueba de color.

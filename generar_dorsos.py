@@ -61,19 +61,23 @@ html, body { margin: 0; padding: 0; font-family: "Helvetica Neue", Helvetica, Ar
 """
 
 
-def html_dorso(x, y, w, h, conquista=False):
-    """Un dorso de w × h mm con su esquina superior izquierda en (x, y)."""
+def html_dorso(x, y, w, h, conquista=False, leyenda=None, clase=""):
+    """Un dorso de w × h mm con su esquina superior izquierda en (x, y). `leyenda` agrega una cinta (p. ej. el Mapa)."""
     if conquista:
         logo_w, logo_top, med = 58, 6.5, 50
         cinta = ('<div class="cinta" style="top:29.6mm;font-size:7.5pt">✦ LA CONQUISTA ✦</div>'
                  '<div class="cinta abajo" style="bottom:29.6mm;font-size:7.5pt">✦ LA CONQUISTA ✦</div>')
+    elif leyenda:
+        logo_w, logo_top, med = 46, 4.6, 30
+        cinta = (f'<div class="cinta" style="top:23.4mm;font-size:6pt">✦ {leyenda} ✦</div>'
+                 f'<div class="cinta abajo" style="bottom:23.4mm;font-size:6pt">✦ {leyenda} ✦</div>')
     else:
         logo_w, logo_top, med = 50, 5, 35
         cinta = ""
     logo_h = logo_w * 530 / 1360
     esq = "".join(f'<div class="esq" style="{v}:4.4mm;{hz}:4.4mm">★</div>'
                   for v in ("top", "bottom") for hz in ("left", "right"))
-    return (f'<div class="dorso" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm">'
+    return (f'<div class="dorso {clase}" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm">'
             f'<div class="marco"></div>{esq}'
             f'<img class="logo" src="../assets/logo.png" style="width:{logo_w}mm;top:{logo_top}mm" alt="Migajeros">'
             f'<div class="medalla" style="width:{med}mm;height:{med}mm"><img src="../assets/medal.png" alt=""></div>'
