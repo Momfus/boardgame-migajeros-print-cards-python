@@ -2,22 +2,23 @@
 """Dorsos de las 80 cartas de Migajeros (72 comunes + 8 Conquistas), alineados con las planchas de frente.
 
 Salidas en ./salida:
-  dorsos_A4.pdf               · solo los dorsos (8 hojas de cartas comunes + 3 de Conquistas), para pasar
-                                otra vez por la impresora las hojas de frente ya impresas
-  cartas_doble_faz_A4.pdf     · frente y dorso intercalados (22 páginas): un solo trabajo de impresión doble faz
+  dorsos_A4.pdf               · solo los dorsos (8 hojas de cartas comunes + 2 de Conquistas + 1 de caras B de la
+                                referencia), para volver a pasar por la impresora las hojas de frente ya impresas
+  cartas_doble_faz_A4.pdf     · todo el juego en un solo trabajo doble faz (24 páginas A4 verticales): cada hoja de
+                                frente seguida de su dorso; la hoja de fichas lleva una página en blanco detrás
 
-Cómo calza: la grilla de cartas comunes (3 × 3 de 63 × 88 mm) está centrada en la hoja, así que el dorso cae
-detrás de su carta se dé vuelta la hoja como se dé vuelta. Las Conquistas (70 × 120 mm, A4 apaisada) están
-centradas en alto pero no en ancho (en las hojas 1 y 2 el Mapa de la mesa va a la derecha): sus dorsos están
-pensados para **doble faz por el borde largo**, la opción por defecto de casi todas las impresoras. Con borde
-largo, en una hoja apaisada la vuelta es de arriba hacia abajo, así que cada dorso queda a la misma altura
-horizontal que su frente (la Conquista no se espeja de izquierda a derecha). El Mapa de la mesa no lleva dorso.
+Cómo calza (corrección del 6 dic. 2026): todas las hojas son A4 vertical y cada grilla está centrada y es simétrica
+de izquierda a derecha y de arriba abajo (cartas 3 × 3, Conquistas 2 × 2, referencia con las caras A/B en las filas
+1 y 3). Como los dorsos de un mismo tipo son todos iguales, cada dorso cae detrás de su carta se dé vuelta la hoja
+por el borde largo o por el corto. Antes las Conquistas iban en hojas apaisadas con el Mapa al costado: al mezclar
+orientaciones, muchas impresoras giran las apaisadas y el dorso quedaba corrido.
 
 El dorso es simétrico al girarlo 180° (logo arriba y abajo, paloma al centro): da igual cómo quede la carta en la mano.
 Cada bloque de dorsos tiene 3 mm de sangrado alrededor para que un corrimiento chico de la impresora no deje bordes blancos.
 
 Uso:  python3 generar_dorsos.py   (primero corré generar_planchas.py: lee sus PDF de frente para el intercalado)
 """
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -101,24 +102,22 @@ def hojas_comunes(n_hojas, por_hoja_ult):
         cartas = 9 if n < n_hojas else por_hoja_ult
         filas = (cartas + 2) // 3
         hojas.append(f'<section class="hoja v"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · dorsos de cartas comunes · '
-                     f'detrás de la hoja {n}/{n_hojas} · doble faz por el borde largo · imprimir al 100%</div>'
+                     f'detrás de la hoja {n}/{n_hojas} · doble faz (borde largo o corto) · imprimir al 100%</div>'
                      f'{bloque(10.5, 16.5, 3, filas, 63, 88)}</section>')
     return hojas
 
 
-def hojas_conquistas(n_conq, copias_mapa=2):
-    """Mismas posiciones que planchas_conquistas() (doble faz por el borde largo: sin espejo horizontal)."""
-    hojas, por_hoja = [], 3
+def hojas_conquistas(n_conq):
+    """Mismas posiciones que planchas_conquistas(): 2 × 2 de 70 × 120 mm centradas en A4 vertical."""
+    hojas, por_hoja = [], 4
+    x0, y0 = (210 - 2 * 70) / 2, (297 - 2 * 120) / 2
     total_h = (n_conq + por_hoja - 1) // por_hoja
     for h in range(0, n_conq, por_hoja):
         k = min(por_hoja, n_conq - h)
         n = h // por_hoja + 1
-        x0 = 10 if n <= copias_mapa else (297 - 70 * k) / 2
-        y0 = 45
-        hojas.append(f'<section class="hoja h"><div class="rotulo" style="left:{x0}mm;top:{y0 - 14}mm">MIGAJEROS · dorsos de Conquistas · '
-                     f'detrás de la hoja {n}/{total_h} · doble faz por el borde largo · imprimir al 100%, A4 apaisada'
-                     f'{" · el Mapa de la mesa no lleva dorso" if n <= copias_mapa else ""}</div>'
-                     f'{bloque(x0, y0, k, 1, 70, 120, conquista=True)}</section>')
+        hojas.append(f'<section class="hoja v"><div class="rotulo" style="left:{x0}mm;top:8mm">MIGAJEROS · dorsos de Conquistas · '
+                     f'detrás de la hoja {n}/{total_h} · doble faz (borde largo o corto) · imprimir al 100%</div>'
+                     f'{bloque(x0, y0, 2, (k + 1) // 2, 70, 120, conquista=True)}</section>')
     return hojas
 
 
@@ -128,24 +127,39 @@ def documento(titulo, pagina, hojas):
 
 
 def unir(destino, paginas):
-    """Une páginas de varios PDF con PDFKit (macOS). paginas: lista de (pdf, índice 0-based)."""
-    codigo = """
+    """Une páginas de varios PDF. paginas: lista de (pdf, índice 0-based); (None, _) = página A4 en blanco.
+    Usa PDFKit (macOS, con `swift`) o, si no está, pypdf."""
+    if shutil.which("swift"):
+        codigo = """
 import PDFKit
 let a = CommandLine.arguments
 let out = PDFDocument(); var docs = [String: PDFDocument]()
 var i = 2
 while i < a.count { let ruta = a[i], n = Int(a[i + 1])!
+  if ruta == "-" { out.insert(PDFPage(), at: out.pageCount); let p = out.page(at: out.pageCount - 1)!
+    p.setBounds(CGRect(x: 0, y: 0, width: 595.28, height: 841.89), for: .mediaBox); i += 2; continue }
   if docs[ruta] == nil { docs[ruta] = PDFDocument(url: URL(fileURLWithPath: ruta))! }
   out.insert(docs[ruta]!.page(at: n)!.copy() as! PDFPage, at: out.pageCount); i += 2 }
 guard out.write(to: URL(fileURLWithPath: a[1])) else { fatalError("no pude escribir") }
 """
-    script = SALIDA / "_unir.swift"
-    script.write_text(codigo)
-    args = [str(destino)] + [x for p, n in paginas for x in (str(p), str(n))]
-    try:
-        subprocess.run(["swift", str(script)] + args, check=True)
-    finally:
-        script.unlink(missing_ok=True)
+        script = SALIDA / "_unir.swift"
+        script.write_text(codigo)
+        args = [str(destino)] + [x for p, n in paginas for x in (str(p) if p else "-", str(n))]
+        try:
+            subprocess.run(["swift", str(script)] + args, check=True)
+        finally:
+            script.unlink(missing_ok=True)
+        return
+    from pypdf import PdfReader, PdfWriter
+    out, lectores = PdfWriter(), {}
+    for p, n in paginas:
+        if p is None:
+            out.add_blank_page(595.28, 841.89)
+            continue
+        lectores.setdefault(str(p), PdfReader(str(p)))
+        out.add_page(lectores[str(p)].pages[n])
+    with open(destino, "wb") as f:
+        out.write(f)
 
 
 def main():
@@ -157,7 +171,7 @@ def main():
     html_c = SALIDA / "dorsos_comunes_A4.html"
     html_q = SALIDA / "dorsos_conquistas_A4.html"
     html_c.write_text(documento("Migajeros · dorsos de cartas comunes", "210mm 297mm", hojas_comunes(n_hojas, ult)), encoding="utf-8")
-    html_q.write_text(documento("Migajeros · dorsos de Conquistas", "297mm 210mm", hojas_conquistas(len(conquistas))), encoding="utf-8")
+    html_q.write_text(documento("Migajeros · dorsos de Conquistas", "210mm 297mm", hojas_conquistas(len(conquistas))), encoding="utf-8")
     nav = gp.buscar_navegador()
     if not nav:
         print("No encontré Chrome/Edge/Brave: abrí los .html de salida/ e imprimí a PDF (A4, sin márgenes, 100%).")
@@ -166,18 +180,25 @@ def main():
     gp.imprimir_pdf(nav, html_c, pdf_c)
     gp.imprimir_pdf(nav, html_q, pdf_q)
     nq = gp.paginas_pdf(pdf_q)
-    unir(SALIDA / "dorsos_A4.pdf", [(pdf_c, i) for i in range(n_hojas)] + [(pdf_q, i) for i in range(nq)])
+    ref = SALIDA / "referencia_y_migajas_A4.pdf"  # hoja 1: caras A + mapas · hoja 2: caras B · hoja 3: fichas
+    dorsos = [(pdf_c, i) for i in range(n_hojas)] + [(pdf_q, i) for i in range(nq)]
+    if ref.exists():
+        dorsos.append((ref, 1))
+    unir(SALIDA / "dorsos_A4.pdf", dorsos)
     frente_c, frente_q = SALIDA / "cartas_comunes_A4.pdf", SALIDA / "conquistas_A4.pdf"
-    if frente_c.exists() and frente_q.exists():
+    if frente_c.exists() and frente_q.exists() and ref.exists():
         inter = [x for i in range(n_hojas) for x in ((frente_c, i), (pdf_c, i))]
         inter += [x for i in range(nq) for x in ((frente_q, i), (pdf_q, i))]
+        inter += [(ref, 0), (ref, 1)]
+        for i in range(2, gp.paginas_pdf(ref)):
+            inter += [(ref, i), (None, 0)]  # fichas: una cara, con la vuelta en blanco
         unir(SALIDA / "cartas_doble_faz_A4.pdf", inter)
         print(f"PDF: {SALIDA / 'cartas_doble_faz_A4.pdf'}  ({len(inter)} páginas: frente y dorso intercalados)")
     else:
         print("Faltan los PDF de frente: corré antes generar_planchas.py para el intercalado.")
     pdf_c.unlink()
     pdf_q.unlink()
-    print(f"PDF: {SALIDA / 'dorsos_A4.pdf'}  ({n_hojas + nq} páginas: {total} dorsos comunes + {len(conquistas)} de Conquistas · {version})")
+    print(f"PDF: {SALIDA / 'dorsos_A4.pdf'}  ({len(dorsos)} páginas: {total} dorsos comunes + {len(conquistas)} de Conquistas + caras B de la referencia · {version})")
     return 0
 
 

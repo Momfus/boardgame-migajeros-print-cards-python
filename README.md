@@ -11,11 +11,12 @@ python3 generar_planchas.py --solo-html
 
 - `salida/cartas_comunes_A4.pdf`: 72 cartas de 63 × 88 mm, 9 por hoja (3 × 3), 8 hojas.
   - Revisión 1.7: **Excusas en violeta** (antes mostaza), **ícono de familia grande** en el borde, **✦ KIT** en el pie de las 18 cartas del kit, **↺ AL MAZO** en las 9 Red Flags, y en las 4 Darse Cuenta «B · ¡Date Cuenta! (no gasta acción, 1 por turno)» con el renglón *Esta vez va a cambiar porque…* debajo de NEGARSE.
-- `salida/conquistas_A4.pdf`: 8 Conquistas **tarot de 70 × 120 mm**, 3 por hoja A4 apaisada, 3 hojas. Cada una trae **la meta del Rey para 3 · 4 · 5 · 6 jugadores** en números grandes.
-  - **🗺️ Mapa de la mesa**, 63 × 88 mm, 2 copias, al costado en las hojas 1 y 2: al centro la Conquista, el Mercado, el mazo, el Archivo del Chat y el Banco; frente a cada jugador, la mano, la Inversión (3 montones + pila boca abajo) y sus Migajas. Ya no hay Borrador. Abajo: cómo se arma el kit con las ✦.
-- `salida/referencia_y_migajas_A4.pdf`, 2 hojas (cara «Amor Fugaz» y fichas en bordó y dorado, como el dorso):
-  - **Tarjeta de referencia de dos caras** (63 × 88 mm, 1 por jugador): 6 **caras A «Amor Fugaz»** (meta 22, salir con 2 Red Flags sin tope, el turno en 4 pasos con el «¡Date Cuenta!» gratis, 1.ª partida con El Casi Algo) y 6 **caras B «juego completo»** (lo que se suma: meta de la Conquista, Manía, Releer el Chat; tabla de Red Flags, tope y Migajas iniciales; «¿Quién me da bola?» con 5–6). Recortá y pegá una A con una B espalda con espalda, o enfundalas juntas.
-  - 72 fichas de Migajas de 20 mm (60 de 1 y 12 de 5, que suman 120), en la hoja 2.
+- `salida/conquistas_A4.pdf`: 8 Conquistas **tarot de 70 × 120 mm**, 4 por hoja A4 vertical (2 × 2, centradas), 2 hojas. Cada una trae **la meta del Rey para 3 · 4 · 5 · 6 jugadores** en números grandes.
+- `salida/referencia_y_migajas_A4.pdf`, 3 hojas:
+  - **Hoja 1:** 6 **caras A «Amor Fugaz»** de la tarjeta de referencia (63 × 88 mm; filas de arriba y de abajo) y, en la fila del medio, los 2 **🗺️ Mapas de la mesa** (sin dorso).
+  - **Hoja 2:** las 6 **caras B «juego completo»** en los mismos lugares: es el dorso de la hoja 1. A doble faz cada A queda con una B detrás; si imprimís de una sola cara, recortá y pegá una A con una B.
+  - **Hoja 3:** 72 fichas de Migajas de 20 mm (60 de 1 y 12 de 5, que suman 120). Una sola cara.
+  - Son **6 tarjetas de referencia, una por jugador (máximo 6)**. Cada una tiene dos caras, por eso ves «Amor Fugaz» 6 veces en la hoja 1 y la B también lo nombra («es Amor Fugaz con tres cosas más»).
 
 ## Dorsos (doble faz)
 
@@ -23,13 +24,15 @@ python3 generar_planchas.py --solo-html
 python3 generar_dorsos.py              # después de generar_planchas.py
 ```
 
-- `salida/dorsos_A4.pdf`: los 80 dorsos (paloma con corona y logo «Migajeros», simétrico al girarlo 180°): 8 hojas detrás de las cartas comunes + 3 detrás de las Conquistas (con la leyenda «La Conquista»). Sirve para volver a pasar por la impresora las hojas de frente ya impresas.
-- `salida/cartas_doble_faz_A4.pdf`: frente y dorso intercalados (22 páginas), para imprimir todo en un solo trabajo.
-- **Imprimí a doble faz, borde largo** (la opción por defecto), al 100%. La grilla de cartas comunes está centrada, así que calza con cualquier vuelta. En las Conquistas, con borde largo la hoja apaisada se da vuelta de arriba hacia abajo y cada dorso queda detrás de su Conquista; el Mapa de la mesa no lleva dorso.
-- Cada bloque de dorsos tiene 3 mm de sangrado: si la impresora corre la cara de atrás 1 o 2 mm, no aparecen bordes blancos. Imprimí primero una hoja de prueba y miralo a contraluz.
+- `salida/cartas_doble_faz_A4.pdf`: **todo el juego en un solo trabajo doble faz**, 24 páginas A4 verticales (12 hojas): 8 de cartas comunes, 2 de Conquistas, la referencia (A con B detrás) y las fichas (con la vuelta en blanco).
+- `salida/dorsos_A4.pdf`: solo los dorsos (8 de cartas comunes + 2 de Conquistas + las caras B), para volver a pasar por la impresora hojas de frente ya impresas.
+- **Doble faz por el borde largo o por el corto: las dos funcionan.** Desde el 6/12/2026 todas las hojas son verticales y cada grilla está centrada y es simétrica (cartas 3 × 3, Conquistas 2 × 2, referencias en las filas 1 y 3). Como todos los dorsos de un tipo son iguales, cada uno cae detrás de su carta se dé vuelta la hoja como se dé vuelta. Antes las Conquistas iban en hojas apaisadas con el Mapa al costado: en un mismo trabajo con hojas verticales, muchas impresoras giran las apaisadas y el dorso quedaba corrido.
+- Imprimí al **100% / tamaño real** (nunca «ajustar a la página»: achica distinto frente y dorso).
+- Cada bloque de dorsos tiene 3 mm de sangrado: si la impresora corre la cara de atrás 1 o 2 mm, no aparecen bordes blancos. Imprimí primero una hoja de prueba y mirala a contraluz.
 - Los recursos (logo, medallón de la paloma y la tipografía Lilita One) están en `assets/` (copiados del manual comercial).
+- Para unir páginas usa PDFKit (`swift`, macOS) o, si no está, `pypdf` (`pip install pypdf`).
 
-**En total: 13 hojas A4 de frente (+ 11 de dorsos).** Las copias salen según el número entre paréntesis del catálogo, por ejemplo `(3)`; la marca `✦` (o `✦1`) después de las copias indica cuántas llevan la marca de kit.
+**En total: 13 hojas A4 de frente (+ 11 de dorsos) = 12 hojas a doble faz.** Las copias salen según el número entre paréntesis del catálogo, por ejemplo `(3)`; la marca `✦` (o `✦1`) después de las copias indica cuántas llevan la marca de kit.
 
 **Para imprimir:** tamaño real o escala 100% (nunca "ajustar a la página"). Cortá siguiendo las marcas finas del margen.
 Las cartas están pegadas entre sí, así que cada línea de corte sirve para dos cartas. Si querés que se sientan como cartas,

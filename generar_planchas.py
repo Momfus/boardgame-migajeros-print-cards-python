@@ -7,11 +7,11 @@ Uso:
 
 Salida (en imprimibles/salida/):
   cartas_comunes_A4.pdf   · cartas de 63 × 88 mm, 9 por hoja (3 × 3), con marcas de corte
-  conquistas_A4.pdf       · Conquistas tarot de 70 × 120 mm (revisión 1.7), 3 por hoja (A4 apaisada), con la meta
-                            impresa para 3 · 4 · 5 · 6 jugadores y marcas de corte; en las 2 primeras hojas, al costado,
-                            el Mapa de la mesa (63 × 88 mm)
-  referencia_y_migajas_A4.pdf · tarjeta de referencia de dos caras (63 × 88 mm): 6 caras A «Amor Fugaz» y 6 caras B
-                            «juego completo» (imprimir doble faz o pegar), + fichas de Migajas (60 de 1 y 12 de 5)
+  conquistas_A4.pdf       · Conquistas tarot de 70 × 120 mm, 4 por hoja A4 vertical (2 × 2, centradas), con la meta
+                            impresa para 3 · 4 · 5 · 6 jugadores y marcas de corte
+  referencia_y_migajas_A4.pdf · hoja 1: 6 caras A «Amor Fugaz» + 2 Mapas de la mesa; hoja 2: 6 caras B «juego completo»
+                            (dorso de la hoja 1); hoja 3: fichas de Migajas (60 de 1 y 12 de 5)
+  Todas las hojas son A4 verticales y simétricas: a doble faz calzan por el borde largo o por el corto.
   *.html                  · las mismas planchas en HTML
 
 Sin dependencias de Python: el PDF lo imprime Google Chrome, Microsoft Edge o Brave en modo headless
@@ -396,13 +396,14 @@ CSS_MAPA = """
 .kit b { color: #7A1C24; }
 .mapa .pie { margin-top: auto; }
 .mapa-zona { position: absolute; top: 30mm; }
+.mapa-celda, .vacia { width: 63mm; height: 88mm; }
 """
 
 
 CSS_CONQ = """
-@page { size: 297mm 210mm; }
-.hoja { width: 297mm; height: 210mm; }
-.grilla { position: absolute; left: 43.5mm; top: 45mm; display: grid; grid-template-columns: repeat(3, 70mm); grid-template-rows: 120mm; }
+@page { size: 210mm 297mm; }
+.hoja { width: 210mm; height: 297mm; }
+.grilla { position: absolute; left: 35mm; top: 28.5mm; display: grid; grid-template-columns: repeat(2, 70mm); grid-template-rows: repeat(2, 120mm); }
 .conquista { width: 70mm; height: 120mm; border: .25mm solid #d6d6d6; padding: 3.4mm; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; }
 .qcab { display: flex; justify-content: space-between; font-size: 6.4pt; font-weight: 800; letter-spacing: .08em; color: #7A1C24; border-bottom: .8mm solid #7A1C24; padding-bottom: 1mm; }
 .estr { color: #D9A800; font-size: 9pt; letter-spacing: .05em; }
@@ -468,30 +469,26 @@ def planchas_cartas(cartas, dilemas, version):
     return hojas, len(lista)
 
 
-def planchas_conquistas(conquistas, version, copias_mapa=2):
-    """Revisión 1.7: Conquistas tarot (70 × 120 mm), 3 por hoja apaisada, con la meta por escala. En las primeras
-    `copias_mapa` hojas las Conquistas se corren a la izquierda y al costado entra el Mapa de la mesa (63 × 88 mm)."""
+def planchas_conquistas(conquistas, version):
+    """Conquistas tarot (70 × 120 mm), 4 por hoja A4 vertical (2 × 2), centradas en la hoja.
+
+    Desde el 6 dic. 2026 la grilla es simétrica de arriba abajo y de izquierda a derecha, y todas las hojas del juego
+    son verticales: el dorso calza detrás de cada Conquista se dé vuelta la hoja por el borde largo o por el corto.
+    (Antes iban 3 por hoja apaisada con el Mapa al costado: al mezclar hojas verticales y apaisadas en un mismo trabajo
+    doble faz, muchas impresoras giran las apaisadas y el dorso quedaba corrido.) El Mapa pasó a la hoja de referencia."""
     hojas = []
     metas = metas_por_escala()
-    por_hoja = 3
+    por_hoja, x0, y0 = 4, (210 - 2 * 70) / 2, (297 - 2 * 120) / 2
     total_h = (len(conquistas) + por_hoja - 1) // por_hoja
     for h in range(0, len(conquistas), por_hoja):
         grupo = [html_conquista(q, metas) for q in conquistas[h:h + por_hoja]]
         n = h // por_hoja + 1
-        con_mapa = n <= copias_mapa
-        x0 = 10 if con_mapa else (297 - 70 * len(grupo)) / 2
-        y0 = 45
-        mapa = ""
-        if con_mapa:
-            xm = x0 + 70 * len(grupo) + 7
-            mapa = (f'<div class="mapa-zona" style="left:{xm}mm;top:{y0}mm">{html_mapa()}</div>'
-                    f'{marcas_corte(1, 1, 63, 88, xm, y0, largo=3)}')
+        filas = (len(grupo) + 1) // 2
         hojas.append(
-            f'<section class="hoja" id="q{n}"><div class="rotulo" style="left:{x0}mm;top:{y0 - 14}mm">MIGAJEROS · Conquistas tarot 70 × 120 mm'
-            f'{" + mapa de la mesa 63 × 88 mm" if con_mapa else ""} · '
-            f'hoja {n}/{total_h} · {html.escape(version)} · imprimir al 100%, A4 apaisada</div>'
+            f'<section class="hoja" id="q{n}"><div class="rotulo" style="left:{x0}mm;top:8mm">MIGAJEROS · Conquistas tarot 70 × 120 mm · '
+            f'hoja {n}/{total_h} · {html.escape(version)} · imprimir al 100%</div>'
             f'<div class="grilla" style="left:{x0}mm;top:{y0}mm">{"".join(grupo)}</div>'
-            f'{marcas_corte(len(grupo), 1, 70, 120, x0, y0, largo=3 if con_mapa else 6)}{mapa}</section>')
+            f'{marcas_corte(2, filas, 70, 120, x0, y0, largo=6)}</section>')
     return hojas
 
 
@@ -651,42 +648,40 @@ def svg_migas(n):
     return f'<svg class="migas" viewBox="-4.5 -2.2 9 4.4">{"".join(migas)}</svg>'
 
 
+VACIA = '<div class="vacia"></div>'
+
+
 def planchas_referencia_y_fichas(tabla, fichas, version, copias_ref=6, copias_fugaz=6):
-    """Revisión 1.7. Hoja 1: 6 caras A («Amor Fugaz») + 3 caras B (juego completo). Hoja 2: las otras 3 caras B arriba
-    y las fichas abajo. Se recortan y se pegan espalda con espalda (o se enfundan juntas en un folio)."""
-    tarjetas = [html_amor_fugaz(tabla) for _ in range(copias_fugaz)] + [html_referencia(tabla) for _ in range(copias_ref)]
+    """Hoja 1: 6 caras A («Amor Fugaz») en la fila de arriba y la de abajo, y los 2 Mapas de la mesa a los costados de la
+    fila del medio. Hoja 2: las 6 caras B en los mismos lugares (dorso de la hoja 1). Hoja 3: fichas de Migajas.
+
+    Las caras A están en filas simétricas (1 y 3) y todas son iguales, igual que las B: impresa la hoja 1 y 2 a doble faz,
+    cada A tiene una B detrás se dé vuelta la hoja por el borde largo o por el corto. Los mapas no llevan dorso."""
+    if copias_fugaz != 6 or copias_ref != 6:
+        avisos.append("La hoja de referencia está pensada para 6 tarjetas (una por jugador, máx. 6)")
+    a, b = html_amor_fugaz(tabla), html_referencia(tabla)
+    mapa = f'<div class="mapa-celda">{html_mapa()}</div>'
+    frente = [a] * 3 + [mapa, VACIA, mapa] + [a] * 3
+    dorso = [b] * 3 + [VACIA] * 3 + [b] * 3
     hojas = []
-    primera, resto = tarjetas[:9], tarjetas[9:]
-    filas = (len(primera) + 2) // 3
-    hojas.append(
-        f'<section class="hoja"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · tarjeta de referencia 63 × 88 mm: cara A «Amor Fugaz» + cara B juego completo '
-        f'(pegá una A y una B espalda con espalda: 1 por jugador) · {html.escape(version)} · imprimir al 100%</div>'
-        f'<div class="grilla">{"".join(primera)}</div>{marcas_corte(3, filas, 63, 88, 10.5, 16.5, largo=4)}</section>')
+    for celdas, rot in ((frente, "cara A «Amor Fugaz» (arriba y abajo) + 2 Mapas de la mesa (al medio, sin dorso)"),
+                        (dorso, "cara B «juego completo»: dorso de la hoja anterior")):
+        hojas.append(
+            f'<section class="hoja"><div class="rotulo" style="left:10.5mm;top:5mm">MIGAJEROS · tarjeta de referencia 63 × 88 mm, 1 por jugador: '
+            f'{rot} · {html.escape(version)} · doble faz (borde largo o corto) o recortá y pegá A con B · imprimir al 100%</div>'
+            f'<div class="grilla">{"".join(celdas)}</div>{marcas_corte(3, 3, 63, 88, 10.5, 16.5, largo=4)}</section>')
     unos, cincos = fichas
     def ficha(n, clase=""):
         return (f'<div class="ficha {clase}"><div class="disco"><div class="anillo"></div>'
                 f'<span class="est" style="left:5.6mm">★</span><span class="est" style="right:5.6mm">★</span>'
                 f'<div class="num">{n}</div>{svg_migas(n)}</div></div>')
     lista = [ficha(1)] * unos + [ficha(5, "cinco")] * cincos
-    # Con 3 tarjetas arriba entran 8 filas de fichas (72); sin tarjetas, 12 filas.
-    por_hoja = 9 * 8 if resto else 9 * 12
+    por_hoja = 9 * 12
     for h in range(0, max(len(lista), 1), por_hoja):
-        cartas_arriba = ""
-        top_fichas, top_titulo = 18, 6
-        if resto and h == 0:
-            grupo = resto[:3]
-            resto = resto[3:]
-            cartas_arriba = (f'<div class="rotulo" style="left:10.5mm;top:4mm">MIGAJEROS · referencia, cara B (juego completo) 63 × 88 mm · '
-                             f'{html.escape(version)} · imprimir al 100%</div>'
-                             f'<div class="grilla" style="top:13mm">{"".join(grupo)}</div>'
-                             f'{marcas_corte(len(grupo), 1, 63, 88, 10.5, 13, largo=4)}')
-            top_titulo, top_fichas = 108, 112
         hojas.append(
-            f'<section class="hoja">{cartas_arriba}<div class="titulo-fichas" style="top:{top_titulo}mm">MIGAJEROS · fichas de Migajas: '
-            f'{unos} de 1 y {cincos} de 5 (= {unos + 5 * cincos} Migajas) · círculos de 20 mm · recortá por la línea · imprimir al 100%</div>'
-            f'<div class="fichas" style="top:{top_fichas}mm">{"".join(lista[h:h + por_hoja])}</div></section>')
-    if resto:
-        avisos.append(f"Quedaron {len(resto)} tarjetas sin lugar en las planchas de referencia")
+            f'<section class="hoja"><div class="titulo-fichas">MIGAJEROS · fichas de Migajas: '
+            f'{unos} de 1 y {cincos} de 5 (= {unos + 5 * cincos} Migajas) · círculos de 20 mm · recortá por la línea · imprimir al 100% (una sola cara)</div>'
+            f'<div class="fichas">{"".join(lista[h:h + por_hoja])}</div></section>')
     return hojas
 
 # ----------------------------------------------------------------------------- PDF con Chrome
@@ -709,10 +704,67 @@ def buscar_navegador():
     return None
 
 
-def imprimir_pdf(navegador, html_path, pdf_path):
+def _imprimir(navegador, html_path, pdf_path):
+    Path(pdf_path).unlink(missing_ok=True)  # que un PDF viejo no pase por nuevo si Chrome falla
     cmd = [navegador, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=5000",
            "--run-all-compositor-stages-before-draw", f"--print-to-pdf={pdf_path}", html_path.as_uri()]
     subprocess.run(cmd, check=True, capture_output=True, timeout=120)
+    return Path(pdf_path).exists()
+
+
+def imprimir_pdf(navegador, html_path, pdf_path):
+    """Imprime el HTML a PDF. Chrome headless a veces falla en silencio («Printing failed») con ciertas mezclas de
+    hojas (pasó con la hoja de caras A + la de caras B de la referencia, 6 dic. 2026): si no sale el PDF, imprime
+    cada hoja por separado y las une."""
+    if _imprimir(navegador, html_path, pdf_path):
+        return
+    texto = Path(html_path).read_text(encoding="utf-8")
+    partes = re.split(r'(?=<section class="hoja")', texto)
+    cabeza, hojas = partes[0], partes[1:]
+    if len(hojas) < 2:
+        raise RuntimeError(f"Chrome no pudo imprimir {html_path}")
+    fin = hojas[-1].rfind("</section>") + len("</section>")
+    cola, hojas[-1] = hojas[-1][fin:], hojas[-1][:fin]
+    temporales = []
+    try:
+        for i, h in enumerate(hojas):
+            th = Path(html_path).with_name(f"_hoja{i}_{Path(html_path).name}")
+            tp = th.with_suffix(".pdf")
+            temporales += [th, tp]
+            th.write_text(cabeza + h + cola, encoding="utf-8")
+            if not _imprimir(navegador, th, tp):
+                raise RuntimeError(f"Chrome no pudo imprimir la hoja {i + 1} de {html_path}")
+        unir_pdfs(pdf_path, [p for p in temporales if p.suffix == ".pdf"])
+    finally:
+        for p in temporales:
+            p.unlink(missing_ok=True)
+
+
+def unir_pdfs(destino, origenes):
+    """Une PDF completos en orden. Usa PDFKit (macOS, con `swift`) o, si no está, pypdf."""
+    if shutil.which("swift"):
+        codigo = """
+import PDFKit
+let a = CommandLine.arguments
+let out = PDFDocument()
+for ruta in a.dropFirst(2) { let d = PDFDocument(url: URL(fileURLWithPath: ruta))!
+  for n in 0..<d.pageCount { out.insert(d.page(at: n)!.copy() as! PDFPage, at: out.pageCount) } }
+guard out.write(to: URL(fileURLWithPath: a[1])) else { fatalError("no pude escribir") }
+"""
+        script = Path(destino).with_name("_unir_planchas.swift")
+        script.write_text(codigo)
+        try:
+            subprocess.run(["swift", str(script), str(destino)] + [str(o) for o in origenes], check=True)
+        finally:
+            script.unlink(missing_ok=True)
+        return
+    from pypdf import PdfReader, PdfWriter
+    out = PdfWriter()
+    for o in origenes:
+        for p in PdfReader(str(o)).pages:
+            out.add_page(p)
+    with open(destino, "wb") as f:
+        out.write(f)
 
 
 def paginas_pdf(pdf_path):
@@ -760,19 +812,19 @@ def main():
     html_c = salida / "cartas_comunes_A4.html"
     html_q = salida / "conquistas_A4.html"
     html_c.write_text(documento("Migajeros · cartas comunes", CSS_CARTAS, hojas_c), encoding="utf-8")
-    html_q.write_text(documento("Migajeros · Conquistas y mapa de la mesa", CSS_CONQ + CSS_MAPA, hojas_q), encoding="utf-8")
+    html_q.write_text(documento("Migajeros · Conquistas", CSS_CONQ, hojas_q), encoding="utf-8")
     tabla, fichas = leer_extras(md)
     hojas_r = planchas_referencia_y_fichas(tabla, fichas, version)
     html_r = salida / "referencia_y_migajas_A4.html"
     # las tarjetas de referencia usan el mismo formato de carta; las fichas, su propia hoja
-    html_r.write_text(documento("Migajeros · referencia y Migajas", CSS_CARTAS + CSS_REF + CSS_FICHAS.replace("@page { size: 210mm 297mm; }", ""), hojas_r),
+    html_r.write_text(documento("Migajeros · referencia y Migajas", CSS_CARTAS + CSS_MAPA + CSS_REF + CSS_FICHAS.replace("@page { size: 210mm 297mm; }", ""), hojas_r),
                       encoding="utf-8")
 
     print(f"Reglamento: {md.name} ({version})")
     print(f"Cartas comunes: {n_cartas} ({', '.join(f'{k} {v}' for k, v in por_fam.items())}; {rf} Red Flags, {dc} Darse Cuenta)")
     print(f"Conquistas: {len(conquistas)} · marcas de kit ✦: {sum(c.get('kit', 0) for c in cartas)}")
     print(f"Hojas A4: {len(hojas_c)} de cartas comunes (63×88 mm, 9 por hoja) + {len(hojas_q)} de Conquistas "
-          f"(tarot 70×120 mm, 3 por hoja apaisada; mapa de la mesa en las 2 primeras) + {len(hojas_r)} de referencia y Migajas (6 caras A «Amor Fugaz» + 6 caras B 63×88 mm + "
+          f"(tarot 70×120 mm, 4 por hoja) + {len(hojas_r)} de referencia, mapas y Migajas (6 caras A «Amor Fugaz» + 2 mapas / 6 caras B / "
           f"{sum(fichas)} fichas de 20 mm) = {len(hojas_c) + len(hojas_q) + len(hojas_r)}")
 
     if not a.solo_html:
